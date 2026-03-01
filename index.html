@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<title>旅遊作家｜首頁</title>
+<meta name="description" content="旅遊作家網站：以文章紀錄路線、城市與細節。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+
+</head>
+<body>
+<header>
+  <div class="container bar">
+    <div class="brand"><a href="/">旅遊作家</a></div>
+    <nav class="nav" aria-label="主選單">
+      <a href="/" aria-current="page">首頁</a>
+      <a href="/destinations/index.html" >目的地</a>
+      <a href="/posts/index.html" >文章</a>
+      <a href="/now.html" >近況</a>
+      <a href="/about.html" >關於</a>
+      <a href="/tags/index.html" >標籤</a>
+      <a href="/search.html" >搜尋</a> <a href="/search-results.html" >搜尋結果</a>
+    </nav>
+    <form class="global-search" role="search" aria-label="站內快速搜尋">
+      <span id="global-search-help" class="visually-hidden">輸入關鍵字以顯示建議清單。按方向鍵可導航，Enter 選取。</span>
+      <label for="global-search-input" class="visually-hidden">搜尋文章</label>
+      <input id="global-search-input" type="search" placeholder="搜尋文章，輸入片段即顯示建議" autocomplete="off" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false">
+      <ul id="search-suggestions" class="search-suggestions" role="listbox" aria-label="搜尋建議" hidden></ul>
+    </form>
+    <script src="/assets/search.js" defer></script>
+<script>(function(){
+  // 簡易搜尋建議（使用 /rss.xml 作為輕量索引）。在有全域搜尋輸入 (#global-search-input) 與建議列表 (#search-suggestions) 時啟動。
+  function ensureIndex(){
+    if(window.__rssSearchIndex) return Promise.resolve(window.__rssSearchIndex);
+    return fetch('/rss.xml').then(function(resp){ if(!resp.ok) throw new Error('RSS fetch failed'); return resp.text(); }).then(function(text){
+      var doc = new DOMParser().parseFromString(text, 'application/xml');
+      var items = Array.prototype.slice.call(doc.querySelectorAll('item')).map(function(it){
+        var title = (it.querySelector('title') && it.querySelector('title').textContent || '').trim();
+        var link = (it.querySelector('link') && it.querySelector('link').textContent) || (it.querySelector('guid') && it.querySelector('guid').textContent) || '#';
+        var desc = (it.querySelector('description') && it.querySelector('description').textContent || '').trim();
+        var cats = Array.prototype.slice.call(it.querySelectorAll('category')).map(function(c){ return (c.textContent||'').trim(); }).filter(Boolean);
+        return { title: title || '無標題', link: (link||'#').trim(), desc: desc || '', cats: cats };
+      });
+      window.__rssSearchIndex = items;
+      return items;
+    }).catch(function(err){
+      console.warn('RSS load for suggestions failed', err);
+      window.__rssSearchIndex = [];
+      return [];
+    });
+  }
+
+  function setupInput(inputId, ulId){
+    document.addEventListener('DOMContentLoaded', function(){
+      var input = document.getElementById(inputId);
+      var ul = document.getElementById(ulId);
+      if(!input || !ul) return;
+      var displayed = [];
+      ul.hidden = true;
+
+      function escapeHtml(s){ return String(s).replace(/[&<>\"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+
+      function render(list){
+        ul.innerHTML = '';
+        if(!list || list.length === 0){ ul.hidden = true; input.setAttribute('aria-expanded','false'); return; }
+        list.forEach(function(it, idx){
+          var li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          li.tabIndex = -1;
+          li.className = 'suggestion-item';
+          li.dataset.idx = idx;
+          li.innerHTML = '<strong>' + escapeHtml(it.title) + '</strong><br><span class="muted">' + escapeHtml((it.cats||[]).join(', ')) + '</span>';
+          li.addEventListener('mousedown', function(e){ e.preventDefault(); window.location.href = it.link || '#'; });
+          ul.appendChild(li);
+        });
+        ul.hidden = false;
+        input.setAttribute('aria-expanded','true');
+      }
+
+      function filter(q){ if(!q) return []; var qq = q.toLowerCase(); return (displayed||[]).filter(function(it){ return (it.title + ' ' + (it.cats||[]).join(' ') + ' ' + (it.desc||'')).toLowerCase().indexOf(qq) !== -1; }).slice(0,8); }
+
+      input.addEventListener('input', function(){
+        var q = input.value.trim();
+        if(!q){ ul.innerHTML = ''; ul.hidden = true; input.setAttribute('aria-expanded','false'); return; }
+        ensureIndex().then(function(items){ displayed = items; render(filter(q)); });
+      });
+
+      var sel = -1;
+      input.addEventListener('keydown', function(e){
+        var opts = ul.querySelectorAll('li');
+        if(e.key === 'ArrowDown'){ e.preventDefault(); if(opts.length){ sel = Math.min(sel + 1, opts.length - 1); opts[sel].focus(); } }
+        else if(e.key === 'ArrowUp'){ e.preventDefault(); if(opts.length){ sel = Math.max(sel - 1, 0); opts[sel].focus(); } }
+        else if(e.key === 'Enter'){ if(sel >= 0 && opts[sel]){ e.preventDefault(); var it = displayed[opts[sel].dataset.idx]; if(it && it.link) location.href = it.link; } }
+        if(e.key === 'Enter' && sel < 0){ var q = (input.value||'').trim(); if(q){ e.preventDefault(); location.href = '/search-results.html?q=' + encodeURIComponent(q); } }
+        else if(e.key === 'Escape'){ ul.innerHTML = ''; ul.hidden = true; input.setAttribute('aria-expanded','false'); }
+      });
+
+      document.addEventListener('click', function(ev){ if(!ul.contains(ev.target) && ev.target !== input){ ul.innerHTML = ''; ul.hidden = true; input.setAttribute('aria-expanded','false'); } });
+    });
+  }
+
+  
+  </div>
+</header>
+
+<main class="container">
+<h1>旅遊作家網站</h1>
+<p class="meta">把路線寫成文章，把城市收進目錄。這裡是一個能慢慢長大的靜態網站。</p>
+
+<div class="notice">
+  <div><strong>快速開始</strong></div>
+  <div>你可以用 evolve 讓網站自動成長：例如新增「標籤頁」、「照片集」、「目的地索引」。</div>
+</div>
+
+<h2>最新文章</h2>
+<div id="latest-posts" class="list"></div>
+
+<div id="destinations-preview" class="destinations-preview" aria-live="polite">
+  <h2>目的地精選</h2>
+  <div class="destinations-list">載入中…</div>
+</div>
+<div id="rss-status" aria-live="polite" class="rss-status visually-hidden" style="margin-top:8px;color:#666;font-size:0.95em">載入中…</div>
+
+<div id="tag-cloud-region" aria-label="標籤雲（自 RSS）" aria-live="polite">
+  <h2>熱門標籤</h2>
+  <div id="tag-cloud" class="tag-cloud">載入標籤中…</div>
+</div>
+
+<noscript><div class="fallback">請啟用 JavaScript 或使用本機伺服器以查看最新文章。</div></noscript>
+
+<script src="/assets/rss-client.js" defer></script>
+<script src="/assets/home.js" defer></script>
+<script src="/assets/tag-cloud.js" defer></script>
+<script src="/assets/destinations.js" defer></script>
+<script src="/assets/destinations-fallback.js" defer></script>
+<script src="/assets/itineraries.js" defer></script>
+
+<hr>
+
+<h2>訂閱</h2>
+<p>RSS：<a href="/rss.xml">rss.xml</a></p>
+
+</main>
+<footer class="footer">
+  <div class="container">
+    <div>© 2026 旅遊作家 · <a href="/rss.xml">RSS</a></div>
+    <div class="meta">本網站為靜態 HTML，適合用 evolve 漸進式長出新功能。</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

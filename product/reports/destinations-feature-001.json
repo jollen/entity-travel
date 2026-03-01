@@ -1,0 +1,20 @@
+{
+  "id": "destinations-feature-001",
+  "summary": "新增 /destinations/index.html 與 /assets/destinations.js，從 sitemap.xml 自動生成目的地清單",
+  "why": "提供訪客一個快速瀏覽所有目的地頁面的索引，使用現有 sitemap.xml 作為 external signal，無需後端或大型資料結構，符合小步可回滾原則。",
+  "acceptance": [
+    "/destinations/index.html 檔案存在且非空",
+    "/assets/destinations.js 被 destinations/index.html 正確引用，且路徑存在",
+    "頁面載入時嘗試 fetch('/sitemap.xml') 並顯示以 /destinations/ 為前綴的 URL 列表；若 fetch 失敗，顯示訊息：'無法載入目的地清單，請稍後再試'"
+  ],
+  "files_changed": [
+    "destinations/index.html (new)",
+    "assets/destinations.js (new)"
+  ],
+  "verifier": {
+    "kind": "static-html",
+    "entry": "index.html",
+    "status": "pending"
+  },
+  "notes": "此變更為小步增量新增，若需回滾僅需移除上列新增檔案。"
+}

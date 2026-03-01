@@ -1,0 +1,9 @@
+{
+  "why": "新增目的地索引頁（由 sitemap.xml 輕量產生），以補足導覽列指向的 /destinations/index.html 並提升站內 discoverability。",
+  "acceptance": "訪問 /destinations/index.html 時，若 sitemap.xml 可取得，頁面會列出 sitemap 中 loc 包含 '/destinations/' 的連結並排序；若找不到則顯示「尚無目的地索引」或錯誤訊息。",
+  "files_changed": [
+    "destinations/index.html"
+  ],
+  "verifier": "static-html (not executed in this patch) - ensure /assets/site.css exists for asset check",
+  "timestamp": "2026-03-01T00:00:00Z"
+}

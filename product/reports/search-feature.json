@@ -1,0 +1,16 @@
+{
+  "feature": "search-from-rss",
+  "why": "新增一個以 /rss.xml 做為索引的完整搜尋結果頁（/search.html），以維持純靜態、低風險的搜尋體驗，並保留可分享的 q= 參數。",
+  "acceptance": [
+    "打開 /search.html?q=台北 時會顯示來自 /rss.xml 的相關文章列表（標題、分類、摘要與連結）。",
+    "若 RSS 載入失敗，頁面會顯示溫和的錯誤訊息與 RSS 連結備援。",
+    "static-html verifier 通過且 /assets/search.js 存在。"
+  ],
+  "files_changed": [
+    "search.html (UI 增補)",
+    "assets/search.js (新增，提供共享 helper)",
+    "product/reports/search-feature.json (新增報告)",
+    "product/metrics.json (新增或更新)": "updated"
+  ],
+  "verifier_result": "pending"
+}

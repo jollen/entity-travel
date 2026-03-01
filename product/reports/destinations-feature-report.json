@@ -1,0 +1,17 @@
+{
+  "title": "Feature: 新增目的地索引（RSS 為輕量資料來源）",
+  "timestamp": "2026-03-01T00:00:00Z",
+  "why": "讀者以目的地探索文章，本功能以現有的 /rss.xml 抽出文章中的分類/地名，生成可瀏覽的目的地索引，風險低且可回滾。",
+  "acceptance_criteria": [
+    "destinations/index.html 存在並可解析",
+    "assets/destinations.js 存在且被 destinations/index.html 引用",
+    "頁面會 fetch('/rss.xml') 並在有資料時顯示至少一個目的地項目",
+    "在無法讀取 RSS 時顯示友善 fallback 訊息，且不拋例外"
+  ],
+  "files_changed": [
+    "destinations/index.html (new)",
+    "assets/destinations.js (new)"
+  ],
+  "verifier_result": "pending",
+  "notes": "本 patch 僅新增兩個檔案，為可回滾的小步修補。"
+}

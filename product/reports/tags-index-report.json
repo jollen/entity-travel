@@ -1,0 +1,18 @@
+{
+  "why": "新增標籤索引頁（/tags/index.html）以提升導覽與 SEO，使用 RSS 作為輕量資料來源。",
+  "acceptance_criteria": [
+    "tags/index.html 存在並可由 static-html verifier 訪問",
+    "assets/tags.js 被 tags/index.html 正確引用（相對/絕對路徑存在）",
+    "在瀏覽器環境下，tags/index.html 會從 /rss.xml 讀取標籤並列出熱門標籤，點選標籤會導向 /search-results.html?q=<tag>"
+  ],
+  "files_changed": [
+    "tags/index.html (created)",
+    "assets/tags.js (created)"
+  ],
+  "verifier": {
+    "kind": "static-html",
+    "entry": "index.html",
+    "result": "pending"
+  },
+  "notes": "此報告由自動補丁流程建立。可回滾：刪除上述兩個檔案。"
+}

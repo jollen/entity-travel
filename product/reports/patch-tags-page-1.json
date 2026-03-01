@@ -1,0 +1,17 @@
+{
+  "patch": "patch-tags-page-1",
+  "why": "新增靜態標籤索引頁，使用 /rss.xml 作為外部信號以產生熱門標籤並連到搜尋頁面 /search.html?q=<tag>。",
+  "acceptance": [
+    "tags/index.html 檔案存在且可於瀏覽器開啟",
+    "頁面會向 /rss.xml 讀取並顯示熱門標籤與計數",
+    "點選任一標籤會導向 /search.html?q=<tag>（靜態連結）",
+    "不修改專案其他路徑，並維持靜態 HTML 原則"
+  ],
+  "files_changed": [
+    "tags/index.html",
+    "product/reports/patch-tags-page-1.json",
+    "product/metrics.json"
+  ],
+  "verifier": "static-html (entry=index.html) - expected to pass if index.html unchanged and referenced assets exist",
+  "notes": "此實作為純 client-side 解析 RSS，無需伺服器端修改。若 RSS 沒有 category，頁面會顯示「尚無標籤」。"
+}

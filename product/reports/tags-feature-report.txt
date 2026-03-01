@@ -1,0 +1,22 @@
+feature: 新增標籤索引頁（由 RSS /rss.xml 建立輕量索引）
+
+Why:
+- 提升內容可發現性，讓讀者可依標籤瀏覽文章集合。
+- 使用現有 /rss.xml 作為資料來源，風險低、易回滾。
+
+What changed:
+- 新增 tags/index.html：頁面會在有 JS 時載入 /assets/tags.js 並顯示標籤雲，無 JS 時顯示友善說明。
+- 新增 assets/tags.js：從 /rss.xml 解析 <category>，建立標籤與文章數，並產生指向 /search-results.html?q=tag:標籤 的連結。
+
+Files added:
+- tags/index.html
+- assets/tags.js
+
+Verification notes:
+- Verifier (static-html) 檢查資產引用：tags/index.html 引用了 /assets/tags.js（已新增）與 /assets/site.css（已存在）。
+- 手動功能驗收（建議）：在本機啟動靜態伺服器，打開 /tags/index.html。若啟用 JavaScript 且 /rss.xml 可取得，應看到標籤列表；點選標籤會導向 /search-results.html?q=tag:標籤。
+
+Rollback:
+- 回滾只需移除上述兩個檔案。
+
+Timestamp: 2026-03-01T00:00:00Z

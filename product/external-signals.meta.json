@@ -1,0 +1,48 @@
+{
+  "updatedAt": "2026-02-28T16:47:31.051Z",
+  "outDir": "./out/travel/",
+  "sources": [
+    {
+      "title": "Wanderlog – travel planning features",
+      "url": "https://wanderlog.com/"
+    },
+    {
+      "title": "ProBlogger – categories & tags",
+      "url": "https://problogger.com/using-categories-and-tags-effectively-on-your-blog/"
+    },
+    {
+      "title": "ThemeIsle – travel plugin ideas",
+      "url": "https://themeisle.com/blog/wordpress-travel-plugins/"
+    },
+    {
+      "title": "FeedOtter – category/tag RSS",
+      "url": "https://www.feedotter.com/blog/wordpress-rss-feeds-for-categories-and-tags/"
+    }
+  ],
+  "fetchResults": [
+    {
+      "title": "Wanderlog – travel planning features",
+      "url": "https://wanderlog.com/",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "title": "ProBlogger – categories & tags",
+      "url": "https://problogger.com/using-categories-and-tags-effectively-on-your-blog/",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "title": "ThemeIsle – travel plugin ideas",
+      "url": "https://themeisle.com/blog/wordpress-travel-plugins/",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "title": "FeedOtter – category/tag RSS",
+      "url": "https://www.feedotter.com/blog/wordpress-rss-feeds-for-categories-and-tags/",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "新增：/tags/index.html（由 RSS 產生的標籤索引）",
+  "why": "網站 nav 顯示「標籤」但缺少對應頁面；使用現有 /rss.xml 作為輕量資料來源，可在 client-side 生成標籤列表，改善導覽與 SEO。",
+  "acceptance": [
+    "新增 /tags/index.html 並能透過 index.html 的標籤連結到達",
+    "頁面以 /rss.xml 為資料來源，列出標籤與文章計數，按計數排序",
+    "若 JavaScript 停用，提供友善說明與 RSS 連結",
+    "不引用不存在的相對資源（僅使用 /assets/site.css 與內嵌腳本）"
+  ],
+  "files_changed": [
+    "tags/index.html (新增)",
+    "product/reports/tags-page-001.json (新增)",
+    "product/metrics.json (更新或新增)"
+  ],
+  "verifier": "pending",
+  "timestamp": "2026-03-01T00:00:00Z"
+}

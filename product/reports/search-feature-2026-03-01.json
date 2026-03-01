@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-03-01T00:00:00Z",
+  "author": "agentic-evolver",
+  "change": "新增客戶端搜尋輔助資源（assets/search.js, assets/search.css），以 /rss.xml 建立輕量索引的搜尋 UI 已存在於 search.html，這次 patch 僅新增前端資源檔以完成 feature 要求並提升 UX。",
+  "why": "以 RSS 作為索引來源可在無後端情況下增加站內搜尋功能，低風險且易回滾（移除資源即可）。",
+  "acceptance": [
+    "search.html 已引用 /assets/search.js 與 /assets/search.css",
+    "當有 /rss.xml 可取回時，search.html 的內建腳本會解析並呈現搜尋結果（使用者可透過 ?q= 查詢字串查看結果）",
+    "若 /rss.xml 無法取得，會顯示友善回退訊息（位於搜尋頁的搜尋狀態或結果區）。",
+    "新增之資源檔案存在於 repo（assets/search.js, assets/search.css）。"
+  ],
+  "files_added": [
+    "assets/search.js",
+    "assets/search.css",
+    "product/reports/search-feature-2026-03-01.json"
+  ],
+  "verifier": {
+    "kind": "static-html",
+    "entry": "index.html",
+    "result": "pending",
+    "notes": "請以 static-html verifier 檢查：資源引用存在、entry 可解析。手動檢查：打開 /search.html?q=關鍵字，並確保有 /rss.xml 可供解析時顯示結果。"
+  }
+}

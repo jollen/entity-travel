@@ -1,0 +1,28 @@
+[
+  {
+    "title": "清晨市場：台南的一段光",
+    "slug": "tainan-morning-market",
+    "date": "2026-02-01",
+    "summary": "在台南，清晨市場像一盞燈，把人引到巷口。",
+    "tags": [
+      "散步",
+      "市場",
+      "早餐"
+    ],
+    "destination": "tainan",
+    "url": "/posts/tainan-morning-market/index.html"
+  },
+  {
+    "title": "雨天書店：台北的避難所",
+    "slug": "taipei-rainy-bookstore",
+    "date": "2026-01-12",
+    "summary": "台北的雨不是阻礙，是一種理由：讓人走進書店。",
+    "tags": [
+      "書店",
+      "雨天",
+      "咖啡"
+    ],
+    "destination": "taipei",
+    "url": "/posts/taipei-rainy-bookstore/index.html"
+  }
+]

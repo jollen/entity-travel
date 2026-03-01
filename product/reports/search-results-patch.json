@@ -1,0 +1,17 @@
+{
+  "why": "新增純靜態的搜尋結果頁 (search-results.html) 與 client-side RSS 索引處理 (assets/search-results.js)，讓使用者可在不依賴後端的情況下以 /rss.xml 做為輕量索引搜尋文章。",
+  "acceptance": [
+    "新增 search-results.html 與 assets/search-results.js 並在頁面中使用 /rss.xml 建立索引。",
+    "當使用者造訪 /search-results.html?q=關鍵字 或在頁面輸入查詢時，顯示標題、分類與摘要；RSS 取得失敗時顯示友善錯誤訊息。",
+    "結果區使用 role=list, role=listitem 與 aria-live 以提升可及性；提供 noscript fallback 訊息。"
+  ],
+  "files_changed": [
+    "search-results.html",
+    "assets/search-results.js",
+    "product/reports/search-results-patch.json",
+    "product/metrics.json"
+  ],
+  "verifier": "static-html (entry + asset reference checks): ensure search-results.html exists and /assets/search-results.js is referenced",
+  "verifier_result": "pending",
+  "notes": "小步變更，易於回滾；參照專案既有 header/nav 與樣式資源以保持一致性。"
+}

@@ -1,0 +1,16 @@
+{
+  "title": "新增：以 RSS 為資料來源的客戶端全文搜尋",
+  "why": "以現有 /rss.xml 作為輕量索引來源，讓使用者在靜態站內能快速搜尋文章並過濾標籤，風險低且易回滾。",
+  "acceptance": [
+    "1) static-html verifier 可解析 entry 與新增資源路徑（assets/search.js）。",
+    "2) 使用者在 /search.html 輸入關鍵字能回傳包含該關鍵字的文章清單（最多 50 筆）。",
+    "3) 每筆結果顯示連結、標題、發佈日，並可點選標籤以過濾，關鍵字片段以 <mark> 高亮。",
+    "4) 當 /rss.xml 無法取得時，顯示友善的錯誤訊息並保留搜尋欄位。"
+  ],
+  "files_changed": [
+    "assets/search.js (new)",
+    "product/reports/search-feature-report.json (new)",
+    "product/metrics.json (new)"
+  ],
+  "verifier": "manual-check-required"
+}

@@ -1,0 +1,68 @@
+{
+  "name": "travel-writer-site",
+  "type": "static-html",
+  "verifier": {
+    "kind": "static-html",
+    "entry": "index.html"
+  },
+  "snapshot": {
+    "include": [
+      "index.html",
+      "about.html",
+      "now.html",
+      "search.html",
+      "posts/**",
+      "destinations/**",
+      "assets/**",
+      "data/**",
+      "robots.txt",
+      "sitemap.xml",
+      "rss.xml",
+      "CNAME",
+      "README.md",
+      "agentic.project.json",
+      "product/**",
+      "docs/**"
+    ],
+    "exclude": [
+      "**/node_modules/**",
+      "**/.git/**",
+      "**/.DS_Store",
+      "**/.output/**",
+      "**/.nuxt/**"
+    ]
+  },
+  "prompt": {
+    "pack": "static-html",
+    "overrides": {
+      "append": "網站定位：旅遊作家個人網站。語氣：繁體中文、帶有散文感但仍可讀、避免浮誇。以內容為主，設計乾淨，避免視覺汙染。新增功能優先：文章頁、目的地頁、RSS、sitemap、搜尋、標籤與導覽。\nAutopilot: 每 3 輪 evolve 後請更新 product/roadmap.md，使下一步更具體。每輪請更新 product/metrics.json（由系統自動計算，仍可在提案時引用）。"
+    }
+  },
+  "evolution": {
+    "autopilot": true,
+    "updateRoadmapEvery": 3,
+    "updateMetricsEvery": 1,
+    "scout": {
+      "enabled": true,
+      "maxCharsPerSource": 6000,
+      "sources": [
+        {
+          "title": "Wanderlog – travel planning features",
+          "url": "https://wanderlog.com/"
+        },
+        {
+          "title": "ProBlogger – categories & tags",
+          "url": "https://problogger.com/using-categories-and-tags-effectively-on-your-blog/"
+        },
+        {
+          "title": "ThemeIsle – travel plugin ideas",
+          "url": "https://themeisle.com/blog/wordpress-travel-plugins/"
+        },
+        {
+          "title": "FeedOtter – category/tag RSS",
+          "url": "https://www.feedotter.com/blog/wordpress-rss-feeds-for-categories-and-tags/"
+        }
+      ]
+    }
+  }
+}

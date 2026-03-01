@@ -1,0 +1,14 @@
+{
+  "title": "新增標籤索引頁 (tags/index.html) 與資源 (assets/tags.js)",
+  "why": "讀者常透過主題（標籤）找文章；網站已有 RSS，故以 RSS 建構標籤索引為低風險方。",
+  "files_changed": [
+    "tags/index.html (new)",
+    "assets/tags.js (new)",
+    "product/metrics.json (updated)",
+    "product/reports/tags-index.json (this file)"
+  ],
+  "acceptance": {
+    "verifier_expected": "static-html verifier 通過；index.html 導向 /tags/index.html；/assets/tags.js 存在；在瀏覽器開啟 /tags/index.html 能 fetch /rss.xml 並顯示標籤列表（或顯示錯誤訊息）。"
+  },
+  "notes": "標籤連結導向 /search.html?q=<tag>（使用既有的搜尋頁呈現相關文章），避免一次性產生多個標籤頁。"
+}

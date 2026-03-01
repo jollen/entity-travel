@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-03-01T00:00:00Z",
+  "why": "以 RSS (/rss.xml) 為單一來源，於首頁呈現「最新文章」與動態標籤雲，使用 client-side 輕量腳本解析 RSS。",
+  "acceptance": [
+    "index.html 載入時，#latest-posts 被填入至少 1 篇文章連結（若 rss.xml 有項目）",
+    "#tag-cloud 區塊顯示標籤（以 RSS 中的 category / tag 為來源），且 aria-live 有更新提示",
+    "不改變現有 HTML 結構；移除新增檔案即可回滾"
+  ],
+  "files_changed": [
+    "assets/home.js (new)",
+    "assets/tag-cloud.js (new)",
+    "product/reports/patch-report-rss.json (new)",
+    "product/metrics.json (new)"
+  ],
+  "verifier": "static-html (entry index.html exists; added assets referenced by index.html)",
+  "notes": "兩個小型 client-side 檔案，從 /rss.xml 讀取並呈現。不會改動 HTML，回滾只要移除這兩檔即可。"
+}

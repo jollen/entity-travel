@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<title>搜尋｜旅遊作家</title>
+<meta name="description" content="旅遊作家網站：以文章紀錄路線、城市與細節。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/search.css">
+<link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+
+</head>
+<body>
+<header>
+  <div class="container bar">
+    <div class="brand"><a href="/">旅遊作家</a></div>
+    <nav class="nav" aria-label="主選單">
+      <a href="/" >首頁</a>
+      <a href="/destinations/index.html" >目的地</a>
+      <a href="/posts/index.html" >文章</a>
+      <a href="/now.html" >近況</a>
+      <a href="/about.html" >關於</a>
+      <a href="/search.html" aria-current="page">搜尋</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+<h1>搜尋</h1>
+<p class="muted">本搜尋使用本站的 RSS (/rss.xml) 建立客戶端索引，支援 ?q= 查詢與無 JS 時的 RSS fallback。</p>
+<p class="access-note" style="color:#444;margin-top:6px;">提示：可輸入地名、標籤或短句；按 Enter 或點按「搜尋」。若有需要，頁面會以無障礙方式告知索引狀態與錯誤。</p>
+<div class="search">
+  <input id="search-input" type="search" placeholder="輸入關鍵字（例如：台南、咖啡、散步）" autocomplete="off">
+  <ul id="search-suggestions-main" class="search-suggestions" role="listbox" aria-label="搜尋建議" hidden></ul> <button id="search-button" type="button">搜尋</button>
+  <div id="search-instructions" class="visually-hidden" style="margin-top:6px;">說明：搜尋會在標題、摘要與標籤中比對；點選下方或結果中的標籤可快速過濾；若 RSS 無法載入，頁面會顯示友善提示。</div>
+  <div id="search-status" aria-live="polite" class="search-status" style="margin-top:8px;color:#666;font-size:0.95em">載入搜尋索引中…<span class="visually-hidden" style="display:none">等待 RSS 檔案載入以建立搜尋索引。</span></div><noscript><div class="fallback" style="margin-top:8px;">未啟用 JavaScript：您可以透過 <a href="/rss.xml">RSS</a> 瀏覽文章。</div></noscript>
+<div id="tag-filter-region" style="margin-top:8px;">
+  <label for="tag-filter" style="display:block;font-size:0.95em;color:#444;margin-bottom:6px">標籤過濾（點選標籤或在搜尋欄輸入）：</label>
+  <div id="tag-filter" aria-live="polite" style="min-height:28px">載入標籤中…</div>
+</div>
+<div id="result-count-note" style="margin-top:8px;color:#666;font-size:0.95em">結果：尚未搜尋</div>
+  <div id="search-noscript-note" class="fallback" style="display:block;margin-top:6px;color:#444;font-size:0.95em">如果沒有啟用 JavaScript，您可以透過 <a href="/rss.xml">RSS</a> 瀏覽文章。</div>
+  <div class="hint">提示：可用標籤或目的地</div>
+</div>
+<div id<div class="search-page-intro">
+  <h1>搜尋</h1>
+  <p>使用 RSS (/rss.xml) 作為靜態索引。您可以在此輸入片段搜尋，或透過 URL 的 q= 參數分享結果（範例：/search.html?q=台北）。若 RSS 載入失敗，頁面會顯示溫和的錯誤訊息與 fallback 說明。</p>
+</div>
+<form id="search-form" role="search" aria-label="搜尋文章" onsubmit="event.preventDefault(); document.getElementById('search-button').click();">
+  <label for="search-input" class="visually-hidden">搜尋關鍵字</label>
+  <input id="search-input" name="q" type="search" placeholder="輸入關鍵字（可用空格分隔）" autocomplete="off" aria-autocomplete="list" aria-controls="search-suggestions-main" aria-expanded="false">
+  <button id="search-button" type="button">搜尋</button>
+  <ul id="search-suggestions-main" class="search-suggestions" role="listbox" aria-label="搜尋建議" hidden></ul>
+</form>
+<div id="tag-filter" class="tag-filter" aria-label="標籤篩選" style="margin-top:8px;"></div>
+<div id="result-count-note" class="muted" style="margin-top:6px;"></div>
+
+<script>(function(){
+  // Ensure semantic roles for the dynamically rendered search results (ul/li)
+  var container = document.getElementById('search-results');
+  if(!container) return;
+  function markRoles(){
+    var ul = container.querySelector('ul');
+    if(ul){
+      try{ ul.setAttribute('role','list'); }catch(e){}
+      Array.prototype.forEach.call(ul.querySelectorAll('li'), function(li){ try{ li.setAttribute('role','listitem'); }catch(e){} });
+    }
+  }
+  // watch for the script that renders results to add roles when elements appear
+  try{
+    var mo = new MutationObserver(function(){ markRoles(); });
+    mo.observe(container, { childList: true, subtree: true });
+  }catch(e){ /* noop */ }
+  document.addEventListener('DOMContentLoaded', markRoles);
+})();</script>
+<div id="search-aria-live" aria-live="polite" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">搜尋狀態將在此更新以利輔助技術。</div>
+<div class="container search-page">
+  <h1>搜尋文章</h1>
+  <p class="meta">使用站內搜尋會以 RSS（/rss.xml）為索引並顯示可分享的結果頁（q= 關鍵字）。若無法載入 RSS，頁面會顯示友善的錯誤說明與 RSS 連結。</p>
+  <form id="search-form" role="search" onsubmit="event.preventDefault(); if(typeof doSearch==='function'){ doSearch(); history.replaceState(null,'', updateQueryParam('q', document.getElementById('search-input').value)); }">
+    <la<!doctype html>
+<html lang="zh-Hant">
+<head>
+<title>搜尋｜旅遊作家</title>
+<meta name="description" content="以 RSS 作為輕量索引的搜尋頁，支援可分享的 ?q= 查詢。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+</head>
+<body>
+<header>
+  <div class="container bar">
+    <div class="brand"><a href="/">旅遊作家</a></div>
+    <nav class="nav" aria-label="主選單">
+      <a href="/">首頁</a>
+      <a href="/destinations/index.html">目的地</a>
+      <a href="/posts/index.html">文章</a>
+      <a href="/now.html">近況</a>
+      <a href="/about.html">關於</a>
+      <a href="/tags/index.html">標籤</a>
+      <a href="/search.html" aria-current="page">搜尋</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>搜尋</h1>
+  <p class="meta">使用網站的 RSS（/rss.xml）作為輕量索引。可透過 URL 查詢字串分享結果，例如：/search.html?q=東京。</p>
+  <form id="search-form" role="search" aria-label="站內搜尋">
+    <label for="search-input" class="visually-hidden">搜尋文章</label>
+    <!-- bel <!doctype html>
+<html lang="zh-Hant">
+<head>
+<title>搜尋｜旅遊作家</title>
+<meta name="description" content="站內搜尋：使用 RSS 做輕量索引並顯示搜尋結果。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml">
+</head>
+<body>
+<header>
+  <div class="container bar">
+    <div class="brand"><a href="/">旅遊作家</a></div>
+    <nav class="nav" aria-label="主選單">
+      <a href="/">首頁</a>
+      <a href="/destinations/index.html">目的地</a>
+      <a href="/posts/index.html">文章</a>
+      <a href="/now.html">近況</a>
+      <a href="/about.html">關於</a>
+      <a href="/search.html" aria-current="page">搜尋</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>搜尋文章</h1>
+  <form id<form class="search-form" role="search" aria-label="搜尋文章"> <!-- original: ="se<form class="search-form" role="search" aria-label="搜尋文章"> <!-- corrected opening --> arch-form" role="search" aria-label="搜尋文章"> -->
+    <label for="search-input" class="visually-hidden">搜尋</label>
+    <!-- original: <label 
+    <input -->
+    <input id="search-input" type="search" placeholder="輸入關鍵字（標題、描述或標籤）" aria-controls="search-results" autocomplete="off">
+    <button id="search-button" type="submit">搜尋</button>
+    <ul id="search-suggestions-main" class="search-suggestions" role="listbox" hidden></ul>
+  </form>
+
+  <div id="search-status" class="muted" aria-live="polite" style="margin-top:6px;">載入中…</div>
+  <div id="search-results" class="results" style="margin-top:12px;"></div>
+  <div id="result-count-note" class="muted" style="margin-top:6px;"></div>
+  <div id="tag-filter" class="tag-filter" style="margin-top:8px;"></div>
+</div>
+
+<noscript><div class="fallback">請啟用 JavaScript 以使用搜尋；或透過 <a href="/rss.xml">RSS</a> 瀏覽文章。</div></noscript>
+<p class="muted" style="margin-top:6px;">提示：您可以將完整搜尋結果儲存或分享為網址。例如：<code>/search.html?q=東京</code>。此頁會讀取 <code>/rss.xml</code> 作為輕量索引並顯示結果（若啟用 JavaScript）。</p>
+
+</main>
+<footer class="footer">
+  <div class="container">
+    <div>© 2026 旅遊作家 · <a href="/rss.xml">RSS</a></div>
+    <div class="meta">本網站為靜態 HTML，適合用 evolve 漸進式長出新功能。</div>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+<script src="/assets/search.js"></script><script>window.addEventListener("DOMContentLoaded",()=>{ if(typeof initSearchFromUrl==='function'){ try{ initSearchFromUrl(); }catch(e){/* safe no-op */} } });</script>
+<script>
+// 客戶端 RSS 搜尋（輕量、以 /rss.xml 為索引來源）
+  // 建議：在搜尋頁面加入即時自動完成（使用相同的 RSS 索引）。會使用現有的 index / searchIndex / doSearch / ready 變數。
+  function setupSuggestionsMain(){
+    var input = document.getElementById('search-input');
+    var ul = document.getElementById('search-suggestions-main');
+    if(!input || !ul) return;
+    var current = [];
+    ul.hidden = true;
+    function escapeHtml(s){ return String(s).replace(/[&<>\"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+    function render(list){
+      ul.innerHTML = '';
+      if(!list || list.length === 0){ ul.hidden = true; input.setAttribute('aria-expanded','false'); return; }
+      list.forEach(function(it, idx){
+        var li = document.createElement('li');
+        li.setAttribute('role','option');
+        li.tabIndex = -1;
+        li.className = 'suggestion-item';
+        li.dataset.idx = idx;
+        li.innerHTML = '<strong>' + escapeHtml(it.title) + '</strong><br><span class="muted">' + escapeHtml((it.cats||[]).join(', ')) + '</span>';
+        li.addEventListener('mousedown', function(e){ e.preventDefault(); input.value = it.title || ''; doSearch(); history.replaceState(null,'', updateQueryParam('q', input.value)); });
+        ul.appendChild(li);
+      });
+      ul.hidden = false;
+      input.setAttribute('aria-expanded','true');
+    }
+    input.addEventListener('input', function(){
+      var q = (input.value || '').trim();
+      if(!q){ ul.innerHTML = ''; ul.hidden = true; input.setAttribute('aria-expanded','false'); return; }
+      if(ready){ current = searchIndex(q).slice(0,8); render(current); }
+      else{
+        var waited = 0;
+        var t = setInterval(function(){ if(ready){ clearInterval(t); current = searchIndex(q).slice(0,8); render(current); } waited += 200; if(waited > 5000){ clearInterval(t); } }, 200);
+      }
+    });
+    input.addEventListener('keydown', function(e){
+      var opts = ul.querySelectorAll('li');
+      var sel = -1; for(var i=0;i<opts.length;i++){ if(opts[i].classList && opts[i].classList.contains('selected')){ sel = i; break; } }
+      if(e.key === 'ArrowDown'){ e.preventDefault(); if(opts.length){ var next = Math.min((sel === -1 ? 0 : sel + 1), opts.length - 1); if(sel >= 0) opts[sel].classList.remove('selected'); opts[next].classList.add('selected'); opts[next].focus(); } }
+      else if(e.key === 'ArrowUp'){ e.preventDefault(); if(opts.length){ var prev = Math.max((sel === -1 ? 0 : sel - 1), 0); if(sel >= 0) opts[sel].classList.remove('selected'); opts[prev].classList.add('selected'); opts[prev].focus(); } }
+      else if(e.key === 'Enter'){ if(opts.length){ var selEl = ul.querySelector('.selected'); if(selEl){ var idx = Array.prototype.indexOf.call(opts, selEl); input.value = (current[idx] && current[idx].title) || input.value; doSearch(); history.replaceState(null,'', updateQueryParam('q', input.value)); } } }
+      else if(e.key === 'Escape'){ ul.innerHTML = ''; ul.hidden = true; input.setAttribute('aria-expanded','false'); }
+    });
+    document.addEventListener('click', function(ev){ if(!ul.contains(ev.target) && ev.target !== input){ ul.innerHTML = ''; ul.hidden = true; input.setAttribute('aria-expanded','false'); } });
+  }
+  document.addEventListener('DOMContentLoaded', setupSuggestionsMain);
+  // 外部可透過 /assets/search.js 調整：window.SEARCH_MAX_RESULTS
+  window.SEARCH_MAX_RESULTS = window.SEARCH_MAX_RESULTS || 20;
+(function(){
+  const input = document.getElementById('search-input');
+  const btn = document.getElementById('search-button');
+  const statusEl = document.getElementById('search-status');
+  const resultsEl = document.getElementById('search-results');
+  const tagFilterEl = document.getElementById('tag-filter');
+  const countNote = document.getElementById('result-count-note');
+  let index = [];
+  let tagsCount = {};
+  let ready = false;
+
+  function setStatus(msg){ if(statusEl) statusEl.textContent = msg; }
+
+  async function loadRSS(){
+    try{
+      const resp = await fetch('/rss.xml');
+      if(!resp.ok){ setStatus('無法取得 RSS（回應錯誤）。'); return; }
+      const text = await resp.text();
+      const doc = new DOMParser().parseFromString(text, 'application/xml');
+      const items = Array.from(doc.querySelectorAll('item'));
+      index = items.map(it => {
+        const title = (it.querySelector('title') && it.querySelector('title').textContent || '').trim();
+        const link = (it.querySelector('link') && it.querySelector('link').textContent) || (it.querySelector('guid') && it.querySelector('guid').textContent) || '#';
+        const desc = (it.querySelector('description') && it.querySelector('description').textContent || '').trim();
+        const cats = Array.from(it.querySelectorAll('category')).map(c=> (c.textContent||'').trim()).filter(Boolean);
+        return { title: title || '無標題', link: (link||'#').trim(), desc: desc || '', cats, pubDate: (it.querySelector('pubDate') && it.querySelector('pubDate').textContent || '').trim() };
+      });
+      buildTags();
+      setStatus('搜尋索引已建立，共 ' + index.length + ' 篇文章。');
+      ready = true;
+    }catch(err){
+      console.error('RSS load error', err);
+      setStatus('載入搜尋索引時發生錯誤。');
+    }
+  }
+
+  function buildTags(){
+    tagsCount = {};
+    index.forEach(it => {
+      (it.cats || []).forEach(c => { tagsCount[c] = (tagsCount[c]||0) + 1; });
+    });
+    renderTagFilter();
+  }
+
+  function renderTagFilter(){
+    if(!tagFilterEl) return;
+    tagFilterEl.innerHTML = '';
+    const tags = Object.keys(tagsCount).sort((a,b)=> tagsCount[b]-tagsCount[a] );
+    if(tags.length === 0){ tagFilterEl.textContent = '尚無標籤。'; return; }
+    tags.forEach(tag => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tag-btn';
+      btn.textContent = tag + ' (' + tagsCount[tag] + ')';
+      btn.setAttribute('aria-label', '標籤 ' + tag + '，文章數 ' + tagsCount[tag]);
+      btn.addEventListener('click', ()=>{
+        input.value = tag;
+        doSearch();
+        // 更新 URL q 參數
+        history.replaceState(null,'', updateQueryParam('q', input.value));
+      });
+      tagFilterEl.appendChild(btn);
+      tagFilterEl.appendChild(document.createTextNode(' '));
+    });
+  }
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; });
+  }
+
+  function highlight(text, q){
+    if(!q) return text;
+    try{
+      const esc = q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const re = new RegExp('(' + esc + ')', 'gi');
+      return text.replace(re, '<mark>$1</mark>');
+    }catch(e){ return text; }
+  }
+
+  function searchIndex(q){
+    if(!q) return [];
+    const qs = q.toLowerCase().split(/\s+/).filter(Boolean);
+    return index.filter(it => {
+      const hay = (it.title + ' ' + it.desc + ' ' + (it.cats||[]).join(' ')).toLowerCase();
+      return qs.every(p => hay.indexOf(p) !== -1);
+    });
+  }
+
+  function renderResults(results){
+    resultsEl.innerHTML = '';
+    if(!countNote){}
+    if(!results || results.length === 0){
+      resultsEl.innerHTML = '<div class="fallback">沒有符合的結果。</div>';
+      if(countNote) countNote.textContent = '結果：0 筆';
+      return;
+    }
+    const ul = document.createElement('ul');
+    ul.className = 'search-results-list';
+    results.forEach(it => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = it.link || '#';
+      a.innerHTML = highlight(escapeHtml(it.title), input.value.trim());
+      a.setAttribute('rel','noopener noreferrer');
+      li.appendChild(a);
+      if(it.pubDate){ try{ const dt = new Date(it.pubDate); if(!isNaN(dt.getTime())){ const d = document.createElement('div'); d.className = 'result-date muted'; d.textContent = dt.toLocaleDateString(window.SEARCH_DATE_LOCALE || 'zh-TW', { year:'numeric', month:'short', day:'numeric' }); li.appendChild(d); } }catch(e){} }
+      if(it.desc){
+        const p = document.createElement('p');
+        p.className = 'muted';
+        p.innerHTML = highlight(escapeHtml(it.desc), input.value.trim());
+        li.appendChild(p);
+      }
+      if(it.cats && it.cats.length){
+        const wrap = document.createElement('div');
+        wrap.className = 'result-tags';
+        it.cats.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tag-inline';
+          b.textContent = c;
+          b.addEventListener('click', ()=>{
+            input.value = c;
+            doSearch();
+            history.replaceState(null,'', updateQueryParam('q', input.value));
+          });
+          wrap.appendChild(b);
+          wrap.appendChild(document.createTextNode(' '));
+        });
+        li.appendChild(wrap);
+      }
+      ul.appendChild(li);
+    });
+    resultsEl.appendChild(ul);
+    if(countNote) countNote.textContent = '結果：顯示 ' + results.length + ' 筆（最多 ' + (window.SEARCH_MAX_RESULTS || 10) + ' 筆）';
+  }
+
+  function doSearch(){
+    const q = (input.value || '').trim();
+    if(!q){
+      resultsEl.innerHTML = '<div class="fallback">請輸入關鍵字以搜尋（會在標題、描述與標籤中比對）。</div>';
+      if(countNote) countNote.textContent = '結果：尚未搜尋';
+      return;
+    }
+    const res = searchIndex(q).slice(0,(window.SEARCH_MAX_RESULTS || 10));
+    renderResults(res);
+  }
+
+  function updateQueryParam(k,v){
+    const url = new URL(location.href);
+    if(v) url.searchParams.set(k,v);
+    else url.searchParams.delete(k);
+    return url.pathname + url.search;
+  }
+
+  function initSearchFromUrl(){
+    const params = new URLSearchParams(location.search);
+    const q = params.get('q') || '';
+    if(q) input.value = q;
+    if(ready){ doSearch(); }
+    else{
+      // 等待索引建立（最多等待 5 秒），否則顯示 fallback
+      let waited = 0;
+      const t = setInterval(()=>{
+        if(ready){ clearInterval(t); doSearch(); }
+        waited += 200;
+        if(waited > 5000){ clearInterval(t); if(!ready) setStatus('無法建立搜尋索引，您仍可透過 RSS 瀏覽文章。'); }
+      }, 200);
+    }
+  }
+
+  // 綁定 UI 事件
+  if(btn) btn.addEventListener('click', ()=>{
+    doSearch();
+    history.replaceState(null,'', updateQueryParam('q', input.value));
+  });
+  if(input) input.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      doSearch();
+      history.replaceState(null,'', updateQueryParam('q', input.value));
+    }
+  });
+
+  // 暴露 initSearchFromUrl（search.html 已嘗試呼叫此函式）
+  window.initSearchFromUrl = initSearchFromUrl;
+
+  // 啟動
+  setStatus('載入搜尋索引中…');
+  loadRSS();
+})();
+</script>
+<script src="/assets/search-results.js" defer></script>
+<!-- /assets/search-results.js：提供搜尋結果渲染、分頁與鍵盤操作支援 -->
+<script src="/assets/search-page.js"></script>
+</body>
+</html>

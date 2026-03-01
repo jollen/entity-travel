@@ -1,0 +1,184 @@
+{
+  "selected": [
+    {
+      "at": "2026-03-01T15:11:47.263Z",
+      "id": "tags-index-001",
+      "title": "標籤索引頁（從 RSS 輕量產生）",
+      "fingerprint": "3a758519b0917019"
+    },
+    {
+      "at": "2026-03-01T15:09:44.669Z",
+      "id": "tags-index",
+      "title": "新增標籤索引頁（/tags/index.html）+ client-side tags.js（從 RSS 建索引）",
+      "fingerprint": "fa44c816f97edaad"
+    },
+    {
+      "at": "2026-03-01T15:07:43.953Z",
+      "id": "tags-index",
+      "title": "新增：標籤索引頁（/tags/index.html）與輕量 client-side 標籤腳本（/assets/tags.js）",
+      "fingerprint": "cbdf007a91440f89"
+    },
+    {
+      "at": "2026-03-01T15:05:28.388Z",
+      "id": "tags-index-from-rss",
+      "title": "新增：標籤索引頁（/tags/index.html）與 client-side tags.js（使用 rss.xml 建檔）",
+      "fingerprint": "890f6b27b195639c"
+    },
+    {
+      "at": "2026-03-01T15:03:20.531Z",
+      "id": "tags-index-from-rss",
+      "title": "新增：標籤索引頁（/tags/index.html）——從 /rss.xml 建構 tags 與連結",
+      "fingerprint": "9918a9472902cd49"
+    },
+    {
+      "at": "2026-03-01T15:00:47.114Z",
+      "id": "c1",
+      "title": "新增：輕量『目的地索引（Destinations）』頁面（以 RSS 為資料來源）",
+      "fingerprint": "5ce0996322d8bcea"
+    },
+    {
+      "at": "2026-03-01T14:43:26.609Z",
+      "id": "search-results-page",
+      "title": "補齊並實作輕量的搜尋結果頁（使用 RSS 作為索引）",
+      "fingerprint": "ccb2c67caf915ed0"
+    },
+    {
+      "at": "2026-03-01T14:41:57.716Z",
+      "id": "search-accessibility-debounce",
+      "title": "可及且更穩定的全域搜尋建議（debounce 與鍵盤導航強化）",
+      "fingerprint": "f6aa4c07f882a0aa"
+    },
+    {
+      "at": "2026-03-01T14:38:53.278Z",
+      "id": "c1-search-results-client",
+      "title": "在 search.html 增加輕量的 client-side 搜尋結果頁（使用 RSS 作為索引）",
+      "fingerprint": "2a75e7ccb4b0b400"
+    },
+    {
+      "at": "2026-03-01T14:36:31.063Z",
+      "id": "c1-search-results",
+      "title": "新增輕量搜尋結果頁（search-results.html）——以 RSS 作為輕量索引",
+      "fingerprint": "8de16ecd3a1b87c3"
+    },
+    {
+      "at": "2026-03-01T14:33:50.516Z",
+      "id": "feature-search-results",
+      "title": "新增：搜尋結果頁 /search-results.html（以 RSS 做輕量索引）",
+      "fingerprint": "cb9b7315f446fc15"
+    },
+    {
+      "at": "2026-03-01T14:31:00.429Z",
+      "id": "c1-search-results",
+      "title": "新增輕量搜尋結果頁：/search-results.html（以 RSS 做靜態索引）",
+      "fingerprint": "3391dfb850c6670a"
+    },
+    {
+      "at": "2026-03-01T14:16:17.870Z",
+      "id": "c1-search-results-feature",
+      "title": "新增搜尋結果頁（search-results.html）—以 RSS 作為輕量索引的可見新功能",
+      "fingerprint": "401a9a3e486b723e"
+    },
+    {
+      "at": "2026-03-01T14:13:25.500Z",
+      "id": "c1",
+      "title": "輕量搜尋結果頁（用 RSS 作為索引）",
+      "fingerprint": "6c2d8a1c970374c6"
+    },
+    {
+      "at": "2026-03-01T14:10:55.248Z",
+      "id": "tags-index-1",
+      "title": "新增標籤索引頁（/tags/index.html），以 RSS 做輕量索引",
+      "fingerprint": "8c20a705371f7468"
+    },
+    {
+      "at": "2026-03-01T14:07:45.032Z",
+      "id": "tags-index-from-rss",
+      "title": "新增：以 RSS 建立的標籤索引頁（/tags/index.html）",
+      "fingerprint": "2ae5a5f03a7493bb"
+    },
+    {
+      "at": "2026-03-01T14:05:37.790Z",
+      "id": "feature-tags-index-002",
+      "title": "新增「標籤索引」頁面（以 RSS 自動產生標籤雲與連結）",
+      "fingerprint": "643c72b184f70e20"
+    },
+    {
+      "at": "2026-03-01T14:00:46.355Z",
+      "id": "extract-inline-search-to-asset",
+      "title": "把首頁的內嵌搜尋建議程式抽成可重用的 assets/search-rss-suggestions.js（可維護性改良）",
+      "fingerprint": "cecd4253e77cb1ff"
+    },
+    {
+      "at": "2026-03-01T13:41:59.418Z",
+      "id": "feat-itineraries-from-rss",
+      "title": "目的地行程預覽（從 RSS 輕量擷取）",
+      "fingerprint": "9755eab813d72d64"
+    },
+    {
+      "at": "2026-03-01T13:39:42.575Z",
+      "id": "c3",
+      "title": "搜尋結果頁（client-side）— 以 RSS 為索引呈現 query 參數的結果",
+      "fingerprint": "09fafe886d7cccde"
+    },
+    {
+      "at": "2026-03-01T13:37:24.554Z",
+      "id": "c1",
+      "title": "新增搜尋結果頁 /search-results.html（以 RSS 作為輕量索引）",
+      "fingerprint": "edf8499d8aaa4948"
+    },
+    {
+      "at": "2026-03-01T13:35:06.959Z",
+      "id": "c1",
+      "title": "新增輕量級「搜尋結果」頁面（使用 RSS 做索引）",
+      "fingerprint": "570ecb4cd70a0190"
+    },
+    {
+      "at": "2026-03-01T13:33:04.988Z",
+      "id": "tags-index-from-rss",
+      "title": "新增：從 RSS 動態建立「標籤索引頁」(tags/index.html)",
+      "fingerprint": "9a39cc594dd2870c"
+    },
+    {
+      "at": "2026-03-01T13:30:50.170Z",
+      "id": "c1-search-results-rss",
+      "title": "以 RSS 做索引的搜尋結果頁（使用者可見新功能）",
+      "fingerprint": "155062de2011e54e"
+    },
+    {
+      "at": "2026-03-01T13:11:15.071Z",
+      "id": "tags-index-rss",
+      "title": "新增標籤索引頁 /tags/index.html（以 RSS 作為輕量資料來源）",
+      "fingerprint": "c52407161bd7fe0e"
+    },
+    {
+      "at": "2026-03-01T13:08:58.024Z",
+      "id": "c1",
+      "title": "輕量站內搜尋結果頁（從 RSS 建索引、顯示數量與高亮）",
+      "fingerprint": "53db5f08c1c4c7a8"
+    },
+    {
+      "at": "2026-03-01T13:06:35.578Z",
+      "id": "c1",
+      "title": "輕量搜尋結果頁：以 RSS 作為索引的可導覽搜尋結果（feature-first）",
+      "fingerprint": "a339a5a04154411e"
+    },
+    {
+      "at": "2026-03-01T13:04:23.272Z",
+      "id": "c1-search-results-page",
+      "title": "新增搜尋結果頁 /search-results.html（輕量、可回滾）",
+      "fingerprint": "8e5792c968fe25ed"
+    },
+    {
+      "at": "2026-03-01T13:03:04.737Z",
+      "id": "c1",
+      "title": "新增輕量搜尋結果頁 /search-results.html（使用 RSS 作為索引）",
+      "fingerprint": "8f220bca895927e0"
+    },
+    {
+      "at": "2026-03-01T13:00:46.339Z",
+      "id": "feat-search-results-rss",
+      "title": "新增輕量搜尋結果頁（search-results.html），使用 RSS 作為輕量索引",
+      "fingerprint": "f97151025e906fbe"
+    }
+  ]
+}

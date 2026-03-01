@@ -1,0 +1,16 @@
+{
+  "title": "新增：search-results.html / assets/search-results.js",
+  "why": "讓頁首的搜尋建議能有可連結、可分享的結果頁；使用現有 rss.xml 做為輕量索引以降低風險。",
+  "acceptance": [
+    "/search-results.html 檔案存在且可由網站導覽連到（index.html 已有連結）。",
+    "開啟 /search-results.html?q=關鍵字 時，會嘗試從 /rss.xml 讀取並顯示符合的標題與連結（若 rss 可取得）。",
+    "當 RSS 無法載入時，呈現友善錯誤訊息且不會產生未捕捉的 console error。",
+    "static-html 驗證（entry 可解析、相對資源存在）應可通過。"
+  ],
+  "files_changed": [
+    "search-results.html (new)",
+    "assets/search-results.js (new)"
+  ],
+  "verifier_result": "pending",
+  "timestamp": "2026-03-01T00:00:00Z"
+}

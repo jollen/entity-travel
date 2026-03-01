@@ -1,0 +1,13 @@
+{
+  "why": "Add client-side RSS parsing to display latest posts and a tag cloud on the homepage.",
+  "acceptance": [
+    "#latest-posts 被填入至少一篇文章連結（若 rss.xml 有項目）",
+    "#tag-cloud 顯示標籤，且會以 aria-live 提示更新"
+  ],
+  "files_added": [
+    "assets/home.js",
+    "assets/tag-cloud.js"
+  ],
+  "verifier": "static-html",
+  "result": "pending"
+}

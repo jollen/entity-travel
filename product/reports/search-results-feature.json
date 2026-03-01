@@ -1,0 +1,13 @@
+{
+  "title": "新增搜尋結果頁（search-results.html）",
+  "why": "提供一個專門的搜尋結果頁，使用現有的 rss.xml 作為輕量索引來源，改善搜尋流程的端到端體驗。",
+  "acceptance": [
+    "/search-results.html 可存取",
+    "/search-results.html?q=關鍵字 能載入 /rss.xml 並顯示符合文章（標題、摘錄、分類、連結）",
+    "RSS 載入失敗時顯示說明訊息且不拋錯",
+    "現有首頁全域搜尋輸入的 Enter 導向此頁（保留原有行為）"
+  ],
+  "files_changed": ["search-results.html","assets/search-results.js","product/reports/search-results-feature.json","product/metrics.json"],
+  "verifier": "static-html",
+  "verifier_result": "pending",
+  "timestamp": "

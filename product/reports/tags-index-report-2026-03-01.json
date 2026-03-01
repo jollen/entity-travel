@@ -1,0 +1,10 @@
+{
+  "why": "新增從現有 /rss.xml 動態建立標籤索引頁，以提升內容導覽與曝光。使用 RSS 作為輕量 external signal，便於小步部署與回滾。",
+  "acceptance": {
+    "files_created": ["tags/index.html"],
+    "behavior": "打開 /tags/index.html 會嘗試載入 /rss.xml，解析 <category> 標籤並以標籤列表顯示。每個標籤為可點擊連結（導向 /search.html?q=<tag>）。所用相對資源（/assets/site.css、/assets/site.js）與索引來源 (/rss.xml) 為現有檔案。"
+  },
+  "files_changed": ["tags/index.html"],
+  "verifier_expected": "static-html verifier 檢查：entry/index.html 仍存在；tags/index.html 所引用的相對資源位於 /assets/（與專案其他頁面一致），RSS 引用 /rss.xml 為現有檔案。",
+  "timestamp": "2026-03-01T00:00:00Z"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "新增：輕量搜尋結果頁（以 RSS 為索引）",
+  "why": "原先的搜尋輸入會導向 /search-results.html，但專案沒有該頁面。新增一個可回滾的靜態搜尋結果頁，使用現有的 /rss.xml 作為輕量索引，提升使用者搜尋流程的可見性與可用性。",
+  "acceptance": [
+    "新增 /search-results.html，能讀取 URL 的 q 參數並顯示搜尋結果",
+    "新增 /assets/search-results.js，從 /rss.xml 建立輕量索引並篩選結果（標題、描述、分類）",
+    "在無結果或載入錯誤時提供友善回饋訊息",
+    "不修改現有 index.html，且所有新增資產位於 /assets 下，符合 verifier 要求"
+  ],
+  "files_changed": [
+    "search-results.html (new)",
+    "assets/search-results.js (new)",
+    "product/reports/search-results.patch.json (new)",
+    "product/metrics.json (new/updated)"
+  ],
+  "verifier": {
+    "kind": "static-html",
+    "entry": "index.html"
+  },
+  "verifier_result": "pending",
+  "timestamp": "2026-03-01T00:00:00Z"
+}

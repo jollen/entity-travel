@@ -1,0 +1,19 @@
+{
+  "why": "以 RSS 驅動首頁「最新文章」，讓首頁即時反映外部 RSS 更新，屬於低風險的 client-side 增量功能。",
+  "acceptance": "在本地以 HTTP server 開啟 index.html 時，首頁「最新文章」會顯示從 /rss.xml 取得的前 5 篇文章標題與連結；若 fetch 失敗或 RSS 無項目，顯示可讀的 fallback 訊息。無新增外部資源引用。",
+  "filesChanged": [
+    "index.html",
+    "product/reports/rss-feature-2026-02-28.json",
+    "product/metrics.json"
+  ],
+  "changes": [
+    "在 index.html 的 latest-posts 容器後加入 <noscript> fallback 訊息，確保在無 JS 或本機檔案直開時有提示。",
+    "新增報告檔案與更新 metrics（product/metrics.json）。"
+  ],
+  "verifier": {
+    "kind": "static-html",
+    "result": "not_run",
+    "note": "預期通過；功能僅內嵌小段 JS，未新增外部資源。請以 HTTP server (e.g. python3 -m http.server) 開啟以測試 fetch('/rss.xml')。"
+  },
+  "timestamp": "2026-02-28T00:00:00Z"
+}

@@ -1,0 +1,15 @@
+{
+  "why": "以最小改動在客戶端解析 /rss.xml 提供標籤索引，提升內容可發現性且無需後端變更。",
+  "acceptance": [
+    "新增 tags/index.html，並由現有導覽 /tags/index.html 可達。",
+    "tags/index.html 會在載入時 fetch('/rss.xml')，解析標籤並顯示標籤雲；點選標籤顯示該標籤的文章清單（純 client-side）。",
+    "新增資產 assets/tags.js 並被 tags/index.html 引用，verifier 不報 missing asset。",
+    "功能可回滾：刪除上面兩個檔案即可還原。"
+  ],
+  "files_changed": [
+    "tags/index.html (新增)",
+    "assets/tags.js (新增)"
+  ],
+  "verifier": "static-html (entry=index.html) — assets referenced by new page are present",
+  "timestamp": "2026-03-01T00:00:00Z"
+}
