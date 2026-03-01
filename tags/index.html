@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <title>標籤｜旅遊作家</title>
-  <meta name="description" content="從 RSS 輕量彙整的標籤索引，列出熱門標籤與連結。">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>標籤｜旅遊作家</title>
+  <meta name="description" content="按標籤瀏覽旅遊文章：以輕量的標籤雲匯總 RSS 中的分類資料。">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
@@ -14,32 +14,28 @@
   <div class="container bar">
     <div class="brand"><a href="/">旅遊作家</a></div>
     <nav class="nav" aria-label="主選單">
-      <a href="/">首頁</a>
-      <a href="/destinations/index.html">目的地</a>
-      <a href="/posts/index.html">文章</a>
-      <a href="/now.html">近況</a>
-      <a href="/about.html">關於</a>
+      <a href="/" >首頁</a>
+      <a href="/destinations/index.html" >目的地</a>
+      <a href="/posts/index.html" >文章</a>
+      <a href="/now.html" >近況</a>
+      <a href="/about.html" >關於</a>
       <a href="/tags/index.html" aria-current="page">標籤</a>
-      <a href="/search.html">搜尋</a>
+      <a href="/search.html" >搜尋</a>
     </nav>
   </div>
 </header>
 
 <main class="container">
   <h1>標籤</h1>
-  <p class="meta">以現有的 RSS 作為輕量索引，自動彙整標籤並連至站內搜尋結果。</p>
+  <p class="meta">標籤雲由 RSS（/rss.xml）在客戶端即時生成；若 RSS 無法取得，頁面會顯示友善提示。</p>
 
-  <section id="tags-app" aria-live="polite">
-    <div id="tags-status">載入標籤中…</div>
-    <div id="tags-list" class="tag-cloud" aria-label="標籤雲"></div>
-  </section>
+  <div id="tags-region" aria-live="polite">
+    <div id="tags-loading">載入中…</div>
+    <div id="tags-error" class="fallback" style="display:none;color:#666">標籤無法載入，請稍後再試。</div>
+    <div id="tags-list" style="margin-top:8px"></div>
+  </div>
 
-  <noscript>
-    <div class="fallback">請啟用 JavaScript 或透過 <a href="/rss.xml">RSS</a> 瀏覽文章與標籤。</div>
-  </noscript>
-
-  <hr>
-  <p>此頁會嘗試讀取 <a href="/rss.xml">/rss.xml</a> 並彙整 <code>&lt;category&gt;</code> 中的標籤。點選任何標籤會導向內部搜尋，例如：<code>/search.html?q=標籤名稱</code></p>
+  <p class="muted" style="margin-top:12px">提示：此頁使用 <code>/rss.xml</code> 作為輕量索引。標籤連結目前會導向 <code>/tags/&lt;tag&gt;.html</code>（或可改為查詢字串）。</p>
 </main>
 
 <footer class="footer">
@@ -49,7 +45,7 @@
   </div>
 </footer>
 
-<script src="/assets/site.js"></script>
 <script src="/assets/tags.js" defer></script>
+<script src="/assets/site.js"></script>
 </body>
 </html>

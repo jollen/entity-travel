@@ -1,0 +1,14 @@
+{
+  "why": "在首頁新增目的地預覽卡，使用現有的 /rss.xml 作為輕量資料來源，提升目的地可發現性",
+  "acceptance": [
+    "首頁 #destinations-preview 下 .destinations-list 被 1..8 個卡片替換，包含名稱與連結",
+    "若 /rss.xml 無法取得，顯示友善錯誤訊息且不阻斷頁面渲染",
+    "僅 fetch '/rss.xml'（沒有其他外部網路來源）"
+  ],
+  "files_changed": [
+    "index.html",
+    "assets/destinations-preview.js"
+  ],
+  "verifier": "static-html (entry + relative assets checks) - pending",
+  "timestamp": "2026-03-01T00:00:00Z"
+}

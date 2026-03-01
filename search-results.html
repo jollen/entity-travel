@@ -2,58 +2,57 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>搜尋結果｜旅遊作家</title>
-  <meta name="description" content="搜尋結果頁：以 RSS 作為輕量索引並在客戶端篩選對應文章。">
+  <meta name="description" content="使用 RSS 作為輕量索引的搜尋結果頁面—可分享的搜尋網址。">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
 <body>
-<header>
-  <div class="container bar">
-    <div class="brand"><a href="/">旅遊作家</a></div>
-    <nav class="nav" aria-label="主選單">
-      <a href="/">首頁</a>
-      <a href="/destinations/index.html">目的地</a>
-      <a href="/posts/index.html">文章</a>
-      <a href="/now.html">近況</a>
-      <a href="/about.html">關於</a>
-      <a href="/tags/index.html">標籤</a>
-      <a href="/search.html">搜尋</a>
-      <a href="/search-results.html" aria-current="page">搜尋結果</a>
-    </nav>
-  </div>
-</header>
+  <header>
+    <div class="container bar">
+      <div class="brand"><a href="/">旅遊作家</a></div>
+      <nav class="nav" aria-label="主選單">
+        <a href="/">首頁</a>
+        <a href="/destinations/index.html">目的地</a>
+        <a href="/posts/index.html">文章</a>
+        <a href="/now.html">近況</a>
+        <a href="/about.html">關於</a>
+        <a href="/tags/index.html">標籤</a>
+        <a href="/search.html">搜尋</a>
+        <a href="/search-results.html" aria-current="page">搜尋結果</a>
+      </nav>
+    </div>
+  </header>
 
-<main class="container">
-  <h1 id="page-title">搜尋結果</h1>
-  <p id="page-sub" class="muted">使用 <code>/rss.xml</code> 作為索引；在無 JavaScript 時會顯示提示。</p>
+  <main class="container">
+    <h1>搜尋結果</h1>
+    <p class="meta">此頁使用 /rss.xml 作為輕量索引；搜尋結果可透過網址分享。例如：<code>/search-results.html?q=東京</code></p>
 
-  <div id="search-controls">
-    <form id="goto-search" action="/search.html" method="get">
-      <label for="q" class="visually-hidden">搜尋關鍵字</label>
-      <input id="q" name="q" type="search" placeholder="輸入關鍵字，或直接在網址上加入 ?q=關鍵字" autocomplete="off">
-      <button type="submit">回到搜尋頁</button>
+    <form id="sr-form" action="/search-results.html" method="get" role="search" aria-label="搜尋結果表單">
+      <label for="sr-q" class="visually-hidden">搜尋關鍵字</label>
+      <input id="sr-q" name="q" type="search" placeholder="輸入關鍵字並按 Enter（標題、描述或標籤）" autocomplete="off">
+      <button type="submit">搜尋</button>
     </form>
-  </div>
 
-  <div id="status" class="muted" aria-live="polite">正在載入索引…</div>
-  <div id="results-region" class="results" style="margin-top:12px;"></div>
-  <div id="result-count" class="muted" style="margin-top:8px;"></div>
+    <div id="search-status" class="muted" aria-live="polite" style="margin-top:8px">載入中…</div>
+    <div id="search-results" class="results" style="margin-top:12px;"></div>
+    <div id="result-count" class="muted" style="margin-top:6px;"></div>
 
-  <noscript>
-    <div class="fallback">本頁需啟用 JavaScript 才能顯示即時搜尋結果；您可以改用 <a href="/rss.xml">RSS</a> 或 <a href="/search.html">搜尋頁</a>。</div>
-  </noscript>
-</main>
+    <noscript>
+      <div class="fallback">此頁需要啟用 JavaScript 才能取得即時搜尋結果；您仍可透過 <a href="/rss.xml">RSS</a> 瀏覽文章。</div>
+    </noscript>
+  </main>
 
-<footer class="footer">
-  <div class="container">
-    <div>© 2026 旅遊作家 · <a href="/rss.xml">RSS</a></div>
-    <div class="meta">靜態、簡潔、可讀。</div>
-  </div>
-</footer>
+  <footer class="footer">
+    <div class="container">
+      <div>© 2026 旅遊作家 · <a href="/rss.xml">RSS</a></div>
+      <div class="meta">本網站為靜態 HTML，以文字保留旅途的光。若想更精準的搜尋，可以在搜尋頁嘗試標籤過濾。</div>
+    </div>
+  </footer>
 
-<script src="/assets/search-results.js" defer></script>
-<script src="/assets/site.js"></script>
+  <script src="/assets/search-results.js" defer></script>
+  <script src="/assets/site.js"></script>
 </body>
 </html>

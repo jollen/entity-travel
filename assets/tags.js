@@ -1,65 +1,76 @@
 (function(){
-  // assets/tags.js
-  // 輕量客戶端：fetch /rss.xml、解析 <category>，產生標籤雲並連到 /search.html?q=<tag>
-  function qs(sel, ctx){ return (ctx || document).querySelector(sel); }
-  function qsa(sel, ctx){ return Array.from((ctx || document).querySelectorAll(sel)); }
-  function setStatus(msg){ var s = qs('#tags-status'); if(s) s.textContent = msg; }
-  function hideStatus(){ var s = qs('#tags-status'); if(s) s.classList.add('visually-hidden'); }
-
-  function makeTagLink(tag, count){
-    var a = document.createElement('a');
-    a.href = '/search.html?q=' + encodeURIComponent(tag);
-    a.className = 'tag-chip';
-    a.textContent = tag + (typeof count === 'number' ? (' ('+count+')') : '');
-    a.setAttribute('role','link');
-    a.setAttribute('aria-label', '搜尋標籤 ' + tag);
-    return a;
+  function qs(sel, ctx){ return (ctx||document).querySelector(sel); }
+  function escapeHtml(s){ return String(s).replace(/[&<>\"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+  function makeTagLink(tag){
+    // Link to per-tag page; if those pages are not present, consumers can change to query string.
+    var href = '/tags/' + encodeURIComponent(tag) + '.html';
+    return href;
   }
 
-  function renderTags(counts){
-    var container = qs('#tags-list');
-    if(!container) return;
+  function renderTagCloud(container, tags){
     container.innerHTML = '';
-    var tags = Object.keys(counts||{}).sort(function(a,b){ return counts[b] - counts[a]; });
-    if(tags.length === 0){ setStatus('無標籤資料'); return; }
-    hideStatus();
-    tags.forEach(function(tag){
-      var a = makeTagLink(tag, counts[tag]);
-      container.appendChild(a);
-      container.appendChild(document.createTextNode(' '));
+    var ul = document.createElement('ul');
+    ul.className = 'tag-cloud-list';
+    Object.keys(tags).sort(function(a,b){ return tags[b]-tags[a] || a.localeCompare(b); }).forEach(function(tag){
+      var li = document.createElement('li');
+      li.className = 'tag-item';
+      var a = document.createElement('a');
+      a.href = makeTagLink(tag);
+      a.textContent = tag + ' (' + tags[tag] + ')';
+      a.setAttribute('aria-label', '標籤 ' + tag + '，文章數 ' + tags[tag]);
+      li.appendChild(a);
+      ul.appendChild(li);
     });
+    container.appendChild(ul);
   }
 
-  function countFromRssText(text){
-    try{
-      var doc = new DOMParser().parseFromString(text, 'application/xml');
-      var items = qsa('item', doc);
-      var counts = {};
-      items.forEach(function(it){
-        qsa('category', it).forEach(function(c){
-          var t = (c.textContent || '').trim();
-          if(!t) return;
-          counts[t] = (counts[t] || 0) + 1;
-        });
-      });
-      return counts;
-    }catch(e){ console.warn('parse RSS for tags failed', e); return {}; }
+  function showError(){
+    var err = qs('#tags-error');
+    var loading = qs('#tags-loading');
+    var list = qs('#tags-list');
+    if(loading) loading.style.display = 'none';
+    if(list) list.style.display = 'none';
+    if(err) err.style.display = ''; // show
+  }
+
+  function showEmpty(){
+    var loading = qs('#tags-loading');
+    var list = qs('#tags-list');
+    if(loading) loading.style.display = 'none';
+    if(list) list.textContent = '尚無標籤。';
   }
 
   function init(){
-    var statusEl = qs('#tags-status');
-    var listEl = qs('#tags-list');
-    if(!statusEl || !listEl){ return; }
-    statusEl.textContent = '載入中…';
+    var loading = qs('#tags-loading');
+    var list = qs('#tags-list');
+    var err = qs('#tags-error');
+    if(loading) loading.style.display = '';
+    if(list) list.style.display = '';
+
     fetch('/rss.xml').then(function(resp){
       if(!resp.ok) throw new Error('RSS fetch failed: ' + resp.status);
       return resp.text();
     }).then(function(text){
-      var counts = countFromRssText(text);
-      renderTags(counts);
+      try{
+        var doc = new DOMParser().parseFromString(text, 'application/xml');
+        var items = Array.prototype.slice.call(doc.querySelectorAll('item'));
+        if(!items || items.length === 0) return showEmpty();
+        var tagsCount = {};
+        items.forEach(function(it){
+          var cats = Array.prototype.slice.call(it.querySelectorAll('category')).map(function(c){ return (c.textContent||'').trim(); }).filter(Boolean);
+          cats.forEach(function(c){ tagsCount[c] = (tagsCount[c]||0) + 1; });
+        });
+        if(Object.keys(tagsCount).length === 0) return showEmpty();
+        renderTagCloud(list, tagsCount);
+        if(loading) loading.style.display = 'none';
+        if(err) err.style.display = 'none';
+      }catch(e){
+        console.warn('tags: parse error', e);
+        showError();
+      }
     }).catch(function(err){
-      console.warn('tags widget: unable to load RSS', err);
-      setStatus('無標籤資料');
+      console.warn('tags: fetch error', err);
+      showError();
     });
   }
 
