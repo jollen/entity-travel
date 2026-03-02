@@ -1,36 +1,78 @@
 {
-  "last_patch": "destinations-preview",
-  "files_changed": 4,
-  "notes": "Added homepage destinations preview feature; report created.",
-  "timestamp": "2026-03-01T00:00:00Z",
+  "last_patch": "2026-03-02T00:00:00Z",
+  "patched_files": 4,
+  "verifier": "pending",
+  "notes": "新增 tags/index.html 與 search-results.html 以修正 broken refs，並產出本次報告。",
   "buildHistory": [
     {
-      "at": "2026-03-01T16:04:29.175Z",
+      "at": "2026-03-02T07:07:13.412Z",
       "ok": true,
       "exitCode": 0,
       "timedOut": false,
-      "log": "product/reports/2026-03-01T16-04-29-174Z-build-c2-r0.log"
+      "log": "product/reports/2026-03-02T07-07-13-412Z-build-c2-r0.log"
     },
     {
-      "at": "2026-03-01T16:04:35.762Z",
+      "at": "2026-03-02T07:10:35.398Z",
       "ok": true,
       "exitCode": 0,
       "timedOut": false,
-      "log": "product/reports/2026-03-01T16-04-35-761Z-build-c6-r0.log"
+      "log": "product/reports/2026-03-02T07-10-35-397Z-build-c3-r0.log"
+    },
+    {
+      "at": "2026-03-02T07:32:06.763Z",
+      "ok": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "log": "product/reports/2026-03-02T07-32-06-763Z-build-c1-r0.log"
+    },
+    {
+      "at": "2026-03-02T07:35:20.751Z",
+      "ok": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "log": "product/reports/2026-03-02T07-35-20-751Z-build-c2-r0.log"
+    },
+    {
+      "at": "2026-03-02T07:38:07.414Z",
+      "ok": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "log": "product/reports/2026-03-02T07-38-07-413Z-build-c3-r0.log"
+    },
+    {
+      "at": "2026-03-02T08:02:44.374Z",
+      "ok": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "log": "product/reports/2026-03-02T08-02-44-373Z-build-c1-r0.log"
+    },
+    {
+      "at": "2026-03-02T08:05:41.927Z",
+      "ok": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "log": "product/reports/2026-03-02T08-05-41-926Z-build-c2-r0.log"
+    },
+    {
+      "at": "2026-03-02T08:08:35.829Z",
+      "ok": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "log": "product/reports/2026-03-02T08-08-35-828Z-build-c3-r0.log"
     }
   ],
   "buildWindow": {
     "size": 20,
-    "total": 2,
+    "total": 8,
     "failures": 0
   },
   "errorRate": 0,
   "lastBuild": {
-    "at": "2026-03-01T16:04:35.762Z",
+    "at": "2026-03-02T08:08:35.829Z",
     "ok": true,
     "exitCode": 0,
     "timedOut": false,
-    "log": "product/reports/2026-03-01T16-04-35-761Z-build-c6-r0.log"
+    "log": "product/reports/2026-03-02T08-08-35-828Z-build-c3-r0.log"
   },
-  "lastUpdated": "2026-03-01T16:04:35.762Z"
+  "lastUpdated": "2026-03-02T08:08:35.829Z"
 }

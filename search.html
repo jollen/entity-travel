@@ -157,6 +157,15 @@
 <p class="muted" style="margin-top:6px;">提示：您可以將完整搜尋結果儲存或分享為網址。例如：<code>/search.html?q=東京</code>。此頁會讀取 <code>/rss.xml</code> 作為輕量索引並顯示結果（若啟用 JavaScript）。</p>
 
 </main>
+
+<!-- 小型搜尋表單：將查詢提交到 /search-results.html -->
+<form action="/search-results.html" method="get" role="search" aria-label="站內搜尋" style="margin:18px 0;">
+  <label for="search-q" class="visually-hidden">搜尋文章</label>
+  <input id="search-q" name="q" type="search" placeholder="搜尋文章（標題、描述或標籤）" aria-label="搜尋文章" style="padding:6px 8px;min-width:220px;">
+  <button type="submit" style="margin-left:8px;padding:6px 10px;">搜尋</button>
+  <div style="margin-top:8px;color:#666;font-size:0.95em">搜尋結果頁會使用本站的 RSS（/rss.xml）作為輕量索引，若 RSS 無法載入會顯示說明與返回連結。</div>
+</form>
+
 <footer class="footer">
   <div class="container">
     <div>© 2026 旅遊作家 · <a href="/rss.xml">RSS</a></div>
@@ -164,8 +173,10 @@
   </div>
 </footer>
 
-<script src="/assets/site.js"></script>
-<script src="/assets/search.js"></script><script>window.addEventListener("DOMContentLoaded",()=>{ if(typeof initSearchFromUrl==='function'){ try{ initSearchFromUrl(); }catch(e){/* safe no-op */} } });</script>
+<script src="/assets/site.js"></script><script>(function(){document.querySelectorAll('link[href],script[src],img[src]').forEach(function(el){['href','src'].forEach(function(a){var v=el.getAttribute(a);if(!v) return; if(v.indexOf('../assets/')===0) el.setAttribute(a,'/assets/'+v.slice('../assets/'.length)); else if(v.indexOf('./assets/')===0) el.setAttribute(a,'/assets/'+v.slice('./assets/'.length)); else if(v.indexOf('assets/')===0) el.setAttribute(a,'/assets/'+v);});});})();</script>
+<script>(function(){var attrs=['href','src'];function norm(){document.querySelectorAll('link[href],script[src],img[src]').forEach(function(el){attrs.forEach(function(a){var v=el.getAttribute(a);if(v&& (v.indexOf('../assets/')===0||v.indexOf('assets/')===0)){el.setAttribute(a,v.replace(/^(?:\.\.\/)?assets\//,'/assets/'));}});});}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',norm);}else norm();})();</script>
+<script src="/assets/search.js"></script>
+<script>(function(){document.querySelectorAll('link[href],script[src],img[src]').forEach(function(el){['href','src'].forEach(function(a){var v=el.getAttribute(a); if(!v) return; var newv=null; if(v.indexOf('../assets/')===0) newv = '/assets/'+v.slice('../assets/'.length); else if(v.indexOf('./assets/')===0) newv = '/assets/'+v.slice('./assets/'.length); else if(v.indexOf('assets/')===0) newv = '/assets/'+v; if(newv) el.setAttribute(a,newv); }); });})();</script><script>window.addEventListener("DOMContentLoaded",()=>{ if(typeof initSearchFromUrl==='function'){ try{ initSearchFromUrl(); }catch(e){/* safe no-op */} } });</script>
 <script>
 // 客戶端 RSS 搜尋（輕量、以 /rss.xml 為索引來源）
   // 建議：在搜尋頁面加入即時自動完成（使用相同的 RSS 索引）。會使用現有的 index / searchIndex / doSearch / ready 變數。
@@ -405,7 +416,7 @@
   loadRSS();
 })();
 </script>
-<script src="/assets/search-results.js" defer></script>
+<script src="/assets/search-results.js" defer></script><script>(function(){document.querySelectorAll('link[href],script[src],img[src]').forEach(function(el){['href','src'].forEach(function(a){var v=el.getAttribute(a);if(!v) return; if(v.indexOf('../assets/')===0) el.setAttribute(a,'/assets/'+v.slice('../assets/'.length)); else if(v.indexOf('./assets/')===0) el.setAttribute(a,'/assets/'+v.slice('./assets/'.length)); else if(v.indexOf('assets/')===0) el.setAttribute(a,'/assets/'+v);});});})();</script>
 <!-- /assets/search-results.js：提供搜尋結果渲染、分頁與鍵盤操作支援 -->
 <script src="/assets/search-page.js"></script>
 </body>

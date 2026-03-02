@@ -1,0 +1,12 @@
+Patch: Add client-side search results (lightweight, RSS-indexed)
+Why: 提供 /search-results.html?q= 關鍵字 的靜態 client-side 搜尋結果頁，使用現有 /rss.xml 作為索引，維持靜態站低風險與可回滾特性。
+Files added:
+- search-results.html
+- assets/search-results.js
+Acceptance checks performed (manual):
+- 確認新增頁面能載入且會嘗試抓取 /rss.xml
+- 若 URL 包含 ?q=關鍵字，會以該關鍵字過濾 RSS 的 item（標題/描述/分類）並列出標題與連結
+Notes:
+- 無 JavaScript 時顯示友善提示（noscript）。
+- 連結會以 RSS 的 link 或 guid 為主；若是相對路徑，會轉為相對於網站根目錄。
+- 此次變更為小幅新增，易回滾。

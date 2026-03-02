@@ -1,0 +1,13 @@
+{
+  "title": "Fix: normalize assets paths for tags pages",
+  "date": "2026-03-01T00:00:00Z",
+  "why": "static-html verifier reported missing references from tags/* to ../assets/* or assets/*; tags pages under a subdirectory must use absolute /assets/ paths or be normalized at runtime.",
+  "changes": [
+    "Created tags/index.html with absolute /assets/ references and a small client-side normalizer as fallback."
+  ],
+  "files_changed": [
+    "tags/index.html"
+  ],
+  "verifier": "static-html (run pending)",
+  "acceptance": "tags/index.html references /assets/site.css and /assets/site.js; static-html verifier should no longer report missing asset refs from tags/*. Manual check: open /tags/ and confirm styling and that /assets/site.css is requested."
+}

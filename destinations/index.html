@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>目的地｜旅遊作家</title>
-  <meta name="description" content="目的地索引：從 RSS 建立輕量目的地清單，方便以地名或分類尋找靈感。">
+  <meta name="description" content="目的地索引：從 sitemap 建立的輕量目的地清單，方便瀏覽城市與地點。">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
   <link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml">
 </head>
 <body>
@@ -18,6 +19,7 @@
       <a href="/posts/index.html">文章</a>
       <a href="/now.html">近況</a>
       <a href="/about.html">關於</a>
+      <a href="/tags/">標籤</a>
       <a href="/search.html">搜尋</a>
     </nav>
   </div>
@@ -25,125 +27,24 @@
 
 <main class="container">
   <h1>目的地索引</h1>
-  <p class="meta">以網站的 RSS（/rss.xml）為資料來源，整理出以分類（category）或標題推斷的目的地清單，幫助你快速按地名瀏覽文章。</p>
+  <p class="meta">這是一個輕量的目的地清單：頁面會在載入時讀取 /sitemap.xml，列出所有含有 <code>/destinations/</code> 的路徑，並顯示（若有）最近更新時間。若無法存取 sitemap，會顯示友善降級訊息。</p>
 
-  <div id="destinations-root">
-    <div id="destinations-status" aria-live="polite">載入中…</div>
-    <div id="destinations-list" class="list" style="margin-top:12px;"></div>
-  </div>
+  <section aria-labelledby="destinations-heading">
+    <h2 id="destinations-heading">清單</h2>
+    <div id="destinations-list" class="list">載入中…</div>
+  </section>
 
-  <p style="margin-top:18px;"><a href="/">← 返回首頁</a></p>
+  <p class="note muted">提示：若您是網站管理者，請確認 sitemap.xml 中已包含目的地頁面的 URL，以便此索引可完整列出。</p>
 </main>
 
 <footer class="footer">
   <div class="container">
     <div>© 2026 旅遊作家 · <a href="/rss.xml">RSS</a></div>
+    <div class="meta">以簡潔為主，讓內容被更容易發現。</div>
   </div>
 </footer>
 
-<script>
-(function(){
-  var statusEl = document.getElementById('destinations-status');
-  var listEl = document.getElementById('destinations-list');
-
-  function setStatus(msg){ if(statusEl) statusEl.textContent = msg; }
-
-  function escapeHtml(s){ return String(s).replace(/[&<>\"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
-
-  function inferDestinationFromTitle(title){
-    if(!title) return '未分類';
-    // 嘗試以常見分隔符擷取可能的地名片段
-    var m = title.match(/^\s*([^:\u2014\u2013\-|–—|\/]+)[\:\u2014\u2013\-|–—|\/]/);
-    if(m && m[1]) return m[1].trim();
-    // 若無分隔符，取標題前 3 個詞作為推測
-    var parts = title.split(/\s+/).filter(Boolean);
-    return parts.slice(0,3).join(' ') || title;
-  }
-
-  function renderGroups(groups){
-    listEl.innerHTML = '';
-    var keys = Object.keys(groups).sort(function(a,b){ return groups[b].length - groups[a].length; });
-    if(keys.length === 0){ listEl.innerHTML = '<div class="fallback">尚未從 RSS 找到任何文章，或 RSS 預設未提供分類。</div>'; return; }
-    keys.forEach(function(k){
-      var wrap = document.createElement('section');
-      wrap.className = 'destination-group';
-      var h = document.createElement('h2');
-      h.textContent = k;
-      wrap.appendChild(h);
-      var ul = document.createElement('ul');
-      groups[k].forEach(function(item){
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        a.href = item.link || '#';
-        a.textContent = item.title || '無標題';
-        a.setAttribute('rel','noopener noreferrer');
-        li.appendChild(a);
-        if(item.pubDate){
-          try{ var dt = new Date(item.pubDate); if(!isNaN(dt.getTime())){ var d = document.createElement('span'); d.className = 'muted'; d.style.marginLeft='8px'; d.textContent = '· ' + dt.toLocaleDateString(); li.appendChild(d); } }catch(e){}
-        }
-        ul.appendChild(li);
-      });
-      wrap.appendChild(ul);
-      listEl.appendChild(wrap);
-    });
-  }
-
-  function groupByCategoryOrInferred(items){
-    var groups = {};
-    items.forEach(function(it){
-      var cats = it.cats || [];
-      if(cats.length){
-        cats.forEach(function(c){
-          if(!groups[c]) groups[c]=[];
-          groups[c].push(it);
-        });
-      } else {
-        var inferred = inferDestinationFromTitle(it.title);
-        if(!groups[inferred]) groups[inferred]=[];
-        groups[inferred].push(it);
-      }
-    });
-    return groups;
-  }
-
-  function buildItemsFromDoc(doc){
-    var items = Array.prototype.slice.call(doc.querySelectorAll('item')).map(function(it){
-      var title = (it.querySelector('title') && it.querySelector('title').textContent || '').trim();
-      var link = (it.querySelector('link') && it.querySelector('link').textContent) || (it.querySelector('guid') && it.querySelector('guid').textContent) || '#';
-      var pubDate = (it.querySelector('pubDate') && it.querySelector('pubDate').textContent || '').trim();
-      var cats = Array.prototype.slice.call(it.querySelectorAll('category')).map(function(c){ return (c.textContent||'').trim(); }).filter(Boolean);
-      return { title: title || '無標題', link: (link||'#').trim(), pubDate: pubDate, cats: cats };
-    });
-    return items;
-  }
-
-  function showFallback(errMsg){
-    setStatus('無法載入 RSS，請稍後再試。');
-    listEl.innerHTML = '<div class="fallback">無法讀取 /rss.xml。若您在本機以檔案系統打開頁面，請改用本機伺服器（例如：python -m http.server）或確認 rss.xml 可正常存取。</div>' + (errMsg ? ('<div class="muted">錯誤：' + escapeHtml(errMsg) + '</div>') : '');
-  }
-
-  // 啟動：載入 RSS
-  document.addEventListener('DOMContentLoaded', function(){
-    setStatus('載入中…');
-    fetch('/rss.xml').then(function(resp){
-      if(!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.text();
-    }).then(function(text){
-      var doc = new DOMParser().parseFromString(text, 'application/xml');
-      var parsererror = doc.querySelector('parsererror');
-      if(parsererror) throw new Error('RSS 解析錯誤');
-      var items = buildItemsFromDoc(doc);
-      if(!items || items.length === 0){ setStatus('尚無文章可供索引。'); listEl.innerHTML = '<div class="fallback">RSS 未包含任何 item。</div>'; return; }
-      var groups = groupByCategoryOrInferred(items);
-      setStatus('已載入。依分類顯示目的地（若無分類，會嘗試從標題推斷）。');
-      renderGroups(groups);
-    }).catch(function(err){
-      console.warn('Destinations load failed', err);
-      showFallback(err && err.message);
-    });
-  });
-})();
-</script>
-
+<script src="/assets/destinations-index.js" defer></script>
+<script src="/assets/site.js"></script>
 </body>
 </html>

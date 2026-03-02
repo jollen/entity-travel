@@ -1,0 +1,17 @@
+{
+  "why": "修復 tags/index.html 中指向的 /tags/* 路徑缺頁，同時提供輕量標籤頁功能，使用 RSS 作為資料來源。",
+  "acceptance": [
+    "新增 /tags/coffee/、/tags/walks/、/tags/itineraries/、/tags/transport/ 四個靜態頁面",
+    "新增 /assets/tag-page.js，頁面於 client 端讀取 /rss.xml 並根據標籤過濾顯示文章清單",
+    "static-html verifier 不再報 missing references for /tags/* paths"
+  ],
+  "files_changed": [
+    "assets/tag-page.js (new)",
+    "tags/coffee/index.html (new)",
+    "tags/walks/index.html (new)",
+    "tags/itineraries/index.html (new)",
+    "tags/transport/index.html (new)"
+  ],
+  "verifier": "期待 static-html (entry + asset checks) 通過；若 CI 仍報 missing asset，請確認 /assets/site.css 與 /assets/site.js 存在於 snapshot。",
+  "notes": "此改動屬於低風險、可回滾的增量 patch。回滾只需刪除新增檔案。"
+}

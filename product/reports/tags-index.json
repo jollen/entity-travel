@@ -1,14 +1,19 @@
 {
-  "title": "新增標籤索引頁 (tags/index.html) 與資源 (assets/tags.js)",
-  "why": "讀者常透過主題（標籤）找文章；網站已有 RSS，故以 RSS 建構標籤索引為低風險方。",
-  "files_changed": [
-    "tags/index.html (new)",
-    "assets/tags.js (new)",
-    "product/metrics.json (updated)",
-    "product/reports/tags-index.json (this file)"
+  "title": "新增：標籤索引頁（tags/index.html）",
+  "why": "網站導航列已有「標籤」連結，但缺少標籤主頁；以 RSS 為輕量索引可低風險新增此功能。",
+  "acceptance": [
+    "新增 tags/index.html 並引用 /assets/site.css 與 /assets/tag-cloud.js 或 /assets/rss-client.js",
+    "頁面包含語意化標題與描述，並在有 JS 的情況下嘗試從 /rss.xml 產生標籤雲",
+    "不修改現有 entry（index.html）的資源參考，verifier(entry) 應保持可通過狀態)"
   ],
-  "acceptance": {
-    "verifier_expected": "static-html verifier 通過；index.html 導向 /tags/index.html；/assets/tags.js 存在；在瀏覽器開啟 /tags/index.html 能 fetch /rss.xml 並顯示標籤列表（或顯示錯誤訊息）。"
+  "files_changed": [
+    "tags/index.html"
+  ],
+  "verifier": {
+    "kind": "static-html",
+    "entry": "index.html",
+    "result": "pending",
+    "notes": "請執行 static-html 驗證以確認所有資源存在（/assets/site.css, /assets/tag-cloud.js 或 /assets/rss-client.js）。"
   },
-  "notes": "標籤連結導向 /search.html?q=<tag>（使用既有的搜尋頁呈現相關文章），避免一次性產生多個標籤頁。"
+  "timestamp": "2026-03-02T00:00:00Z"
 }

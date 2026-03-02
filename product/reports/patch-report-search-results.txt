@@ -1,0 +1,25 @@
+Patch report: 新增 search-results.html
+
+Why:
+- 修補 verifier / 使用者體驗問題：全域搜尋輸入在無內容時會導向 /search-results.html，但該檔案在專案中缺失，造成 static-html verifier 報錯與按 Enter 的使用流程中斷。
+
+What changed:
+- 新增檔案: search-results.html
+  - 客戶端會讀取 /rss.xml 作為輕量索引，並在瀏覽器端過濾標題、描述與分類（tags）。
+  - 支援 URL query param q（例如 /search-results.html?q=台南），並會自動在頁面載入時執行搜尋。
+  - 提供可操作的 UI（輸入框、搜尋按鈕、結果列表、標籤按鈕）並處理 fetch/解析錯誤，避免未捕捉例外。
+- 新增報告檔（本檔案）與 product/metrics.json（簡單 metric），以符合 R-CORE-REPORT-001 要求。
+
+Acceptance / Verification:
+1) static-html verifier 應不再報 missing reference（/search-results.html 已存在）。
+2) 在瀏覽器載入 /search-results.html?q=關鍵字 時，頁面會嘗試從 /rss.xml 讀取並顯示至少標題與連結；遇到錯誤會顯示友善訊息且不會拋出未捕捉例外。
+3) 此變更可回滾：刪除 search-results.html 即可還原（單檔回滾）。
+
+Files changed/added:
+- search-results.html (新增)
+- product/reports/patch-report-search-results.txt (新增)
+- product/metrics.json (新增)
+
+Notes:
+- 本 patch 嚴格採用最小改動策略：僅新增一個搜尋結果頁面並加入必要的報告檔與 metrics，以符合專案治理要求。
+- 如需進一步優化（例如：本地快取、分頁或更細的高亮邏輯），可在後續 evolutions 中逐步加入。

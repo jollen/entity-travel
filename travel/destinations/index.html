@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>目的地｜旅遊作家</title>
+  <meta name="description" content="以 RSS 或 sitemap 作為輕量資料來源，按目的地分組顯示文章清單。">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+</head>
+<body>
+<header>
+  <div class="container bar">
+    <div class="brand"><a href="/">旅遊作家</a></div>
+    <nav class="nav" aria-label="主選單">
+      <a href="/">首頁</a>
+      <a href="/destinations/index.html" aria-current="page">目的地</a>
+      <a href="/posts/index.html">文章</a>
+      <a href="/now.html">近況</a>
+      <a href="/about.html">關於</a>
+      <a href="/tags/">標籤</a>
+      <a href="/search.html">搜尋</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>目的地索引</h1>
+  <p class="meta">以現有的 RSS 或 sitemap 作為輕量資料來源。在有 RSS（包含 item 的 category）時會以 category 當成目的地分組；若無 RSS，會嘗試用 sitemap 做最簡單的分組備援。</p>
+
+  <div id="destinations-status" class="muted" aria-live="polite">載入中…</div>
+  <div id="destinations-list" class="destinations-list" aria-live="polite"></div>
+
+  <p class="muted" style="margin-top:16px">若點選「以「目的地」搜尋更多」，會導向站內搜尋結果頁。</p>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div>© 2026 旅遊作家 · <a href="/rss.xml">RSS</a></div>
+    <div class="meta">本網站為靜態 HTML，使用簡單的 client-side fetch 小步上線。</div>
+  </div>
+</footer>
+
+<script>
+// destinations client: 以 /rss.xml 為首選來源（以 <category> 當作目的地標籤），若失敗再 fallback /sitemap.xml
+document.addEventListener('DOMContentLoaded', function(){
+  var statusEl = document.getElementById('destinations-status');
+  var listEl = document.getElementById('destinations-list');
+
+  function setStatus(msg){ if(statusEl) statusEl.textContent = msg; }
+
+  function escapeHtml(s){ return String(s).replace(/[&<>\"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;','\'':'&#39;'}[m]; }); }
+
+  function renderGroups(groups){
+    listEl.innerHTML = '';
+    var keys = Object.keys(groups || {});
+    if(!keys.length){ setStatus('未找到目的地（RSS 或 sitemap 可能不存在或無分類）。'); return; }
+    setStatus('已載入目的地，顯示 ' + keys.length + ' 組。');
+    keys.sort().forEach(function(dest){
+      var h = document.createElement('h2'); h.textContent = dest;
+      listEl.appendChild(h);
+      var ul = document.createElement('ul');
+      groups[dest].forEach(function(it){
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = it.link || '#';
+        a.textContent = it.title || it.link || '無標題';
+        a.setAttribute('rel','noopener noreferrer');
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      listEl.appendChild(ul);
+      var more = document.createElement('div');
+      more.className = 'muted';
+      var aMore = document.createElement('a');
+      aMore.href = '/search-results.html?q=' + encodeURIComponent(dest);
+      aMore.textContent = '以「' + dest + '」搜尋更多';
+      more.appendChild(aMore);
+      listEl.appendChild(more);
+    });
+  }
+
+  function parseRSS(text){
+    try{
+      var doc = new DOMParser().parseFromString(text, 'application/xml');
+      var items = Array.prototype.slice.call(doc.querySelectorAll('item')).map(function(it){
+        var title = (it.querySelector('title') && it.querySelector('title').textContent || '').trim();
+        var link = (it.querySelector('link') && it.querySelector('link').textContent) || (it.querySelector('guid') && it.querySelector('guid').textContent) || '#';
+        var cats = Array.prototype.slice.call(it.querySelectorAll('category')).map(function(c){ return (c.textContent || '').trim(); }).filter(Boolean);
+        return { title: title || '無標題', link: (link||'#').trim(), cats: cats };
+      });
+      var groups = {};
+      items.forEach(function(it){
+        var keys = (it.cats && it.cats.length) ? it.cats : ['未分類'];
+        keys.forEach(function(k){ if(!groups[k]) groups[k]=[]; groups[k].push(it); });
+      });
+      return groups;
+    }catch(e){ console.warn('parseRSS error', e); return {}; }
+  }
+
+  // 首選：RSS
+  fetch('/rss.xml').then(function(resp){
+    if(!resp.ok) throw new Error('no rss');
+    return resp.text();
+  }).then(function(text){
+    var groups = parseRSS(text);
+    if(Object.keys(groups).length > 0){ renderGroups(groups); }
+    else throw new Error('rss empty groups');
+  }).catch(function(){
+    // fallback -> sitemap
+    setStatus('無法取得或解析 RSS，嘗試以 sitemap 建立簡易索引…');
+    fetch('/sitemap.xml').then(function(resp){ if(!resp.ok) throw new Error('no sitemap'); return resp.text(); }).then(function(text){
+      try{
+        var doc = new DOMParser().parseFromString(text, 'application/xml');
+        var locs = Array.prototype.slice.call(doc.querySelectorAll('url > loc')).map(function(n){ return (n.textContent || '').trim(); });
+        var groups = {};
+        locs.forEach(function(u){
+          try{
+            var a = new URL(u, location.origin);
+            var parts = a.pathname.split('/').filter(Boolean);
+            // 以第一個 path segment 作為分組（最簡單的目的地替代策略）
+            var key = parts[0] || '/';
+            if(!groups[key]) groups[key]=[];
+            groups[key].push({ title: u, link: u });
+          }catch(e){}
+        });
+        renderGroups(groups);
+      }catch(e){ setStatus('無法解析 sitemap。'); }
+    }).catch(function(){ setStatus('無法取得 sitemap，無法建立目的地索引。'); });
+  });
+});
+</script>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -1,26 +1,25 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
-    <title>旅遊作家網站 RSS</title>
+    <title>旅遊作家網站</title>
     <link>https://example.com/</link>
-    <description>以文章記錄路線與城市細節的旅遊寫作。</description>
+    <description>以文章紀錄路線、城市與細節。</description>
     <item>
-      <title>台南早晨的市場散步</title>
-      <link>/posts/tainan-market/index.html</link>
-      <description>清晨市場的光影與小吃。作者記錄一段慢行的路線。</description>
+      <title>清晨市場散步</title>
+      <link>/posts/morning-market/index.html</link>
+      <description>一段關於清晨市場氣味與人群的短文。</description>
       <category>台南</category>
       <category>散步</category>
-      <pubDate>Mon, 01 Mar 2026 08:00:00 +0800</pubDate>
-      <guid>/posts/tainan-market/</guid>
+      <pubDate>Mon, 01 Feb 2026 08:00:00 +0800</pubDate>
+      <guid>/posts/morning-market/</guid>
     </item>
     <item>
-      <title>京都的冬日街角</title>
-      <link>/posts/kyoto-winter/index.html</link>
-      <description>雪後的路面與暖燈，那種可以帶回來寫的溫度。</description>
-      <category>京都</category>
-      <category>散步</category>
-      <pubDate>Sun, 21 Feb 2026 10:00:00 +0800</pubDate>
-      <guid>/posts/kyoto-winter/</guid>
+      <title>港邊的午後</title>
+      <link>/posts/harbor-afternoon/index.html</link>
+      <description>港邊小巷的午後陽光與咖啡店。</description>
+      <category>港口</category>
+      <pubDate>Sun, 15 Jan 2026 14:00:00 +0800</pubDate>
+      <guid>/posts/harbor-afternoon/</guid>
     </item>
   </channel>
 </rss>

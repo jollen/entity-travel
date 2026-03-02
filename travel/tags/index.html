@@ -2,11 +2,12 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>標籤索引｜旅遊作家</title>
-  <meta name="description" content="標籤索引：依主題與目的地瀏覽文章與系列。點選標籤可前往站內搜尋查看相關文章。">
-  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>標籤｜旅遊作家</title>
+  <meta name="description" content="按標籤瀏覽文章（以 RSS 建立輕量索引）。">
+  <link rel="stylesheet" href="../assets/site.css">
   <link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 </head>
 <body>
 <header>
@@ -18,34 +19,39 @@
       <a href="/posts/index.html">文章</a>
       <a href="/now.html">近況</a>
       <a href="/about.html">關於</a>
-      <a href="/tags/index.html" aria-current="page">標籤</a>
+      <a href="/tags/" aria-current="page">標籤</a>
       <a href="/search.html">搜尋</a>
     </nav>
   </div>
 </header>
 
 <main class="container">
-  <h1>標籤索引</h1>
-  <p class="meta">按標籤（城市、主題或旅程類型）瀏覽文章。點選任一標籤會前往站內搜尋，顯示該標籤相關的文章。</p>
+  <h1>標籤</h1>
+  <p class="meta">依主題瀏覽文章；頁面會嘗試以網站的 RSS（/rss.xml）建立輕量索引，無需伺服器或額外建置。</p>
 
-  <section id="tag-section" aria-live="polite">
-    <div id="tag-list" class="tag-list">
-      <div class="loading">載入標籤中…</div>
-    </div>
-    <div id="tag-error" class="muted" style="display:none;margin-top:10px;">標籤暫時無法載入，請稍後再試。</div>
+  <section aria-labelledby="tags-heading">
+    <h2 id="tags-heading">標籤清單</h2>
+    <div id="tags-root">載入標籤中…</div>
   </section>
 
-  <p class="muted" style="margin-top:18px;">備註：此頁會以本站的 RSS (/rss.xml) 建立簡易標籤索引；若 RSS 無法存取，會顯示友善提示而不拋錯。</p>
+  <section aria-labelledby="tag-items-heading" style="margin-top:18px;">
+    <h2 id="tag-items-heading">該標籤下的文章</h2>
+    <div id="items-root">請從上方選擇一個標籤以查看文章。</div>
+  </section>
+
+  <noscript>
+    <div class="fallback">此功能需要 JavaScript；您可以透過 <a href="/rss.xml">RSS</a> 瀏覽文章清單。</div>
+  </noscript>
 </main>
 
 <footer class="footer">
   <div class="container">
     <div>© 2026 旅遊作家 · <a href="/rss.xml">RSS</a></div>
-    <div class="meta">本網站為靜態 HTML，適合用 evolve 漸進式長出新功能。</div>
+    <div class="meta">本網站為純靜態 HTML，使用 RSS 作為輕量資料來源。</div>
   </div>
 </footer>
 
-<script src="/travel/assets/tag-index.js" defer></script>
-<script src="/assets/site.js"></script>
+<script src="../assets/tags.js" defer></script>
+<script src="../assets/site.js"></script>
 </body>
 </html>

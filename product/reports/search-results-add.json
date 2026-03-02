@@ -1,0 +1,16 @@
+{
+  "why": "新增輕量搜尋結果頁（client-side、以 RSS 作索引）以提供可分享的搜尋結果 URL 並提升可用性",
+  "acceptance": [
+    "search-results.html 能被瀏覽器打開",
+    "assets/search-results.js 存在且路徑正確",
+    "當 ?q=foo 時嘗試載入 /rss.xml 並顯示至少標題與連結（若 RSS 可用）",
+    "當 RSS 載入失敗顯示友善錯誤訊息且不拋例外",
+    "不修改專案其他既有檔案，變更小且可回滾"
+  ],
+  "files_changed": [
+    "search-results.html (new)",
+    "assets/search-results.js (new)"
+  ],
+  "verifier": "static-html (entry remains index.html). Asset references added: /assets/search-results.js",
+  "timestamp": "2026-03-01T00:00:00Z"
+}

@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-03-02T00:00:00Z",
+  "why": "修正 tags 與搜尋結果頁面中不正確或遺失的資產引用（../assets/*、'...' 等），以通過 static-html verifier 的資產檢查，避免部署後 404/樣式缺失。",
+  "acceptance_criteria": [
+    "tags/index.html 與 search-results.html 不再包含 ../assets/ 或 '...' 的無效引用。",
+    "引用改為 root-relative (/assets/...) 或只引用存在的資源（/rss.xml、/sitemap.xml 等）。",
+    "static-html verifier 不再報告這兩個頁面的 broken refs（針對 entry: index.html 的完整檢查）。"
+  ],
+  "files_changed": [
+    "tags/index.html (new)",
+    "search-results.html (new)",
+    "product/reports/2026-03-02-tags-search-fix.json (new)",
+    "product/metrics.json (new)
+"
+  ],
+  "notes": "採最小改動原則：新增兩個頁面（若先前不存在），並以 root-relative 資源路徑。未改動現有檔案以降低風險。請在 CI 執行 verifier 確認。"
+}

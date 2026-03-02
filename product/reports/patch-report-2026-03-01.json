@@ -1,0 +1,16 @@
+{
+  "date": "2026-03-01T00:00:00Z",
+  "why": "新增輕量化搜尋結果頁，使用現有的 /rss.xml 作為索引，讓站內快速搜尋可顯示有意義的回應。",
+  "acceptance_criteria": [
+    "search-results.html 存在且可被靜態驗證器讀取",
+    "開啟 /search-results.html?q=台北 能取得並顯示基於 /rss.xml 的搜尋結果（無致命 JS 錯誤）",
+    "不修改現有 entry（index.html），static-html 驗證不失敗"
+  ],
+  "files_changed": [
+    "search-results.html",
+    "product/reports/patch-report-2026-03-01.json",
+    "product/metrics.json"
+  ],
+  "verifier": "pending - please run static-html verifier (entry: index.html) to confirm",
+  "notes": "此補丁採最小改動策略：僅新增單一頁面與簡短報告與 metrics 更新，可回滾。"
+}

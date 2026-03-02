@@ -1,0 +1,4 @@
+
+Static HTML verify failed: broken references / internal links (will cause 404)
+- ../assets/site.css  (from: travel/tags/index.html)
+- ../assets/site.js  (from: travel/tags/index.html)

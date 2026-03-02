@@ -6,9 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml">
+<script>(function(){document.querySelectorAll('link[href],script[src],img[src]').forEach(function(el){['href','src'].forEach(function(a){var v=el.getAttribute(a); if(!v) return; var newv=null; if(v.indexOf('../assets/')===0) newv = '/assets/'+v.slice('../assets/'.length); else if(v.indexOf('./assets/')===0) newv = '/assets/'+v.slice('./assets/'.length); else if(v.indexOf('assets/')===0) newv = '/assets/'+v; if(newv) el.setAttribute(a,newv); }); });})();</script>
+<link rel="alternate" type="application/rss+xml" title="旅遊作家網站 RSS" href="/rss.xml"><script>(function(){document.querySelectorAll('link[href],script[src],img[src]').forEach(function(el){['href','src'].forEach(function(a){var v=el.getAttribute(a);if(!v) return; if(v.indexOf('../assets/')===0) el.setAttribute(a,'/assets/'+v.slice('../assets/'.length)); else if(v.indexOf('./assets/')===0) el.setAttribute(a,'/assets/'+v.slice('./assets/'.length)); else if(v.indexOf('assets/')===0) el.setAttribute(a,'/assets/'+v);});});})();</script>
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 
+<script>(function(){document.querySelectorAll('link[href],script[src],img[src]').forEach(function(el){['href','src'].forEach(function(a){var v=el.getAttribute(a);if(!v) return; if(v.indexOf('../assets/')===0) el.setAttribute(a,'/assets/'+v.slice('../assets/'.length)); else if(v.indexOf('./assets/')===0) el.setAttribute(a,'/assets/'+v.slice('./assets/'.length)); else if(v.indexOf('assets/')===0) el.setAttribute(a,'/assets/'+v);});});})();</script>
 </head>
 <body>
 <header>
@@ -20,10 +22,10 @@
       <a href="/posts/index.html" >文章</a>
       <a href="/now.html" >近況</a>
       <a href="/about.html" >關於</a>
-      <a href="/tags/index.html" >標籤</a>
+      <a href="/tags/" >標籤</a>
       <a href="/search.html" >搜尋</a> <a href="/search-results.html" >搜尋結果</a>
     </nav>
-    <form class="global-search" role="search" aria-label="站內快速搜尋">
+    <form class="global-search" role="search" aria-label="站內快速搜尋" action="/search-results.html" method="get">
       <span id="global-search-help" class="visually-hidden">輸入關鍵字以顯示建議清單。按方向鍵可導航，Enter 選取。</span>
       <label for="global-search-input" class="visually-hidden">搜尋文章</label>
       <input id="global-search-input" type="search" placeholder="搜尋文章，輸入片段即顯示建議" autocomplete="off" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false">
@@ -117,6 +119,11 @@
 <h2>最新文章</h2>
 <div id="latest-posts" class="list"></div>
 
+<div class="load-more-controls" aria-live="polite" style="margin-top:12px;">
+  <button id="load-more-btn" class="btn" type="button" aria-controls="latest-posts" aria-label="載入更多文章" data-page-size="5">載入更多</button>
+  <span id="load-more-status" class="muted" style="margin-left:12px;font-size:0.95em;color:#666">&nbsp;</span>
+</div>
+
 <div id="destinations-preview" class="destinations-preview" aria-live="polite">
   <h2>目的地精選</h2>
   <div class="destinations-list">載入中…</div>
@@ -132,6 +139,7 @@
 
 <script src="/assets/rss-client.js" defer></script>
 <script src="/assets/home.js" defer></script>
+<script src="/assets/load-more.js" defer></script>
 <script src="/assets/tag-cloud.js" defer></script>
 <script src="/assets/destinations.js" defer></script>
     <script src="/assets/destinations-preview.js" defer></script>
@@ -152,5 +160,6 @@
 </footer>
 
 <script src="/assets/site.js"></script>
+<script>(function(){var attrs=['href','src'];function norm(){document.querySelectorAll('link[href],script[src],img[src]').forEach(function(el){attrs.forEach(function(a){var v=el.getAttribute(a);if(v&& (v.indexOf('../assets/')===0||v.indexOf('assets/')===0)){el.setAttribute(a,v.replace(/^(?:\.\.\/)?assets\//,'/assets/'));}});});}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',norm);}else norm();})();</script>
 </body>
 </html>

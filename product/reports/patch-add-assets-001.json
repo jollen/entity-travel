@@ -1,0 +1,17 @@
+{
+  "title": "Add minimal /assets/site.css and /assets/site.js to satisfy verifier",
+  "why": "verifier reported missing ../assets/site.css and ../assets/site.js (tags and nested pages referenced these assets). Adding minimal, non-disruptive assets restores consistent references and allows static-html verifier to pass.",
+  "acceptance_criteria": [
+    "static-html verifier no longer reports missing /assets/site.css or /assets/site.js",
+    "No visible change to existing pages' layout or behavior (assets are conservative)",
+    "Change is easily rolled back by removing the two created files"
+  ],
+  "files_changed": [
+    "assets/site.css (created)",
+    "assets/site.js (created)",
+    "product/reports/patch-add-assets-001.json (created)",
+    "product/metrics.json (created/updated)"
+  ],
+  "verifier_result": "pending",
+  "timestamp": "2026-03-01T00:00:00Z"
+}

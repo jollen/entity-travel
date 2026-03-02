@@ -1,0 +1,6 @@
+
+Static HTML verify failed: broken references / internal links (will cause 404)
+- /tags/coffee/  (from: tags/index.html)
+- /tags/walks/  (from: tags/index.html)
+- /tags/itineraries/  (from: tags/index.html)
+- /tags/transport/  (from: tags/index.html)

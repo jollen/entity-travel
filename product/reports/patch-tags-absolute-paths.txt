@@ -1,0 +1,21 @@
+Change: create tags/index.html with absolute asset references
+
+Why:
+- Verifier reported broken relative asset references for travel/tags/index.html (../assets/site.css, ../assets/site.js) when the page is served from a nested path.
+- Converting asset refs to root-absolute (/assets/...) avoids broken links across nested directories.
+
+Scope:
+- Added one file: tags/index.html
+- The file uses /assets/site.css and /assets/site.js (absolute paths) to ensure assets are resolved correctly.
+
+Acceptance criteria (how to verify):
+- static-html verifier should no longer report missing assets for tags/index.html (site.css and site.js must be referenced at /assets/...).
+- Page renders with same CSS/JS behavior as other pages that already use absolute asset refs.
+- Change is minimal and can be rolled back by removing tags/index.html.
+
+Files changed:
+- CREATED: tags/index.html
+- CREATED: product/reports/patch-tags-absolute-paths.txt
+- CREATED/UPDATED: product/metrics.json
+
+Verifier result: pending — run static-html verifier to confirm (expected: pass for tag page asset references).

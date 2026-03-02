@@ -1,0 +1,7 @@
+/* 小量標籤樣式，與 site.css 共存 */
+.tags-root { margin-top: 0.6em; }
+.tags-list { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; align-items: center; }
+.tag-item { display: inline-block; padding: 0.28rem 0.5rem; background: rgba(0,0,0,0.04); color: inherit; border-radius: 999px; text-decoration: none; transition: transform .08s ease, background .12s ease; }
+.tag-item:hover, .tag-item:focus { background: rgba(0,0,0,0.08); transform: translateY(-1px); outline: none; }
+.tags-error { color: #8a1f1f; background: #fff4f4; padding: 0.6rem; border-radius: 6px; }
+.fallback { color: #555; }
